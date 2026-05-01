@@ -20,19 +20,19 @@ BallotGuide handles civic information, which requires strong nonpartisan behavio
 
 ## Main threats and mitigations
 
-| Threat | Mitigation |
-| --- | --- |
-| API key leakage | Keys are read from environment variables on the server. Client config exposes only safe booleans and optional public GA id. |
-| XSS through assistant output | Client renders with `textContent`, not `innerHTML`; CSP restricts scripts to self and Google tag. |
-| Static path traversal | Static server decodes, normalizes, and bounds paths to `public/`. |
-| Oversized request bodies | Server enforces a 100 KB JSON body limit. |
-| Abuse or scraping | API routes use rate limiting. |
-| CORS misuse | Production can set `ALLOWED_ORIGIN`; unmatched origins are rejected. |
-| Clickjacking | `X-Frame-Options: DENY` and CSP `frame-ancestors 'none'`. |
-| Sensitive telemetry | Logs redact fields matching key/token/secret/authorization/message/question. GA events avoid raw questions. |
-| Partisan manipulation | Assistant refuses requests asking who to vote for or which party/candidate is best. |
-| Date misinformation | Content warns users to verify exact dates with official election authorities. |
-| Stale cached data | Static assets use bounded cache windows; `/api/knowledge` uses TTL and ETag; exact dates are never invented. |
+| Threat                       | Mitigation                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| API key leakage              | Keys are read from environment variables on the server. Client config exposes only safe booleans and optional public GA id. |
+| XSS through assistant output | Client renders with `textContent`, not `innerHTML`; CSP restricts scripts to self and Google tag.                           |
+| Static path traversal        | Static server decodes, normalizes, and bounds paths to `public/`.                                                           |
+| Oversized request bodies     | Server enforces a 100 KB JSON body limit.                                                                                   |
+| Abuse or scraping            | API routes use rate limiting.                                                                                               |
+| CORS misuse                  | Production can set `ALLOWED_ORIGIN`; unmatched origins are rejected.                                                        |
+| Clickjacking                 | `X-Frame-Options: DENY` and CSP `frame-ancestors 'none'`.                                                                   |
+| Sensitive telemetry          | Logs redact fields matching key/token/secret/authorization/message/question. GA events avoid raw questions.                 |
+| Partisan manipulation        | Assistant refuses requests asking who to vote for or which party/candidate is best.                                         |
+| Date misinformation          | Content warns users to verify exact dates with official election authorities.                                               |
+| Stale cached data            | Static assets use bounded cache windows; `/api/knowledge` uses TTL and ETag; exact dates are never invented.                |
 
 ## Security headers
 

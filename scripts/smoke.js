@@ -2,7 +2,9 @@ import { createServer } from '../src/server.js';
 
 const server = createServer();
 server.listen(0, '127.0.0.1', async () => {
-  const { address, port } = server.address();
+  const serverAddress = server.address();
+  if (!serverAddress || typeof serverAddress === 'string') throw new Error('Expected TCP server address.');
+  const { address, port } = serverAddress;
   const base = `http://${address}:${port}`;
   try {
     const health = await fetch(`${base}/api/health`).then((res) => res.json());

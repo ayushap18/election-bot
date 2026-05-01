@@ -8,5 +8,8 @@ test('multi-agent final audit clears the 98 percent readiness threshold', () => 
   const audit = runFinalMultiAgentAudit({ projectRoot });
   assert.equal(audit.passed, true, JSON.stringify(audit.agents, null, 2));
   assert.ok(audit.score >= 98, `score was ${audit.score}`);
-  assert.ok(audit.agents.every((agent) => agent.missing.length === 0), JSON.stringify(audit.agents, null, 2));
+  assert.ok(
+    audit.agents.every((agent) => agent.missing.length === 0),
+    JSON.stringify(audit.agents, null, 2)
+  );
 });

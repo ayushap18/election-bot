@@ -6,7 +6,9 @@
  * @returns {string}
  */
 export function buildGoogleMapsSearchUrl(query) {
-  const normalized = String(query || '').replace(/\s+/g, ' ').trim();
+  const normalized = String(query || '')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!normalized) return '';
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(normalized)}`;
 }
@@ -23,7 +25,9 @@ export function addMapsLinks(payload) {
     if (!Array.isArray(locations)) continue;
     for (const location of locations) {
       const address = location?.address;
-      const parts = [address?.locationName, address?.line1, address?.city, address?.state, address?.zip].filter(Boolean);
+      const parts = [address?.locationName, address?.line1, address?.city, address?.state, address?.zip].filter(
+        Boolean
+      );
       const url = buildGoogleMapsSearchUrl(parts.join(', '));
       if (url) location.googleMapsUrl = url;
     }

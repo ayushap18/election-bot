@@ -4,11 +4,9 @@
 
 This submission now includes first-class executable Google Services usage through official SDK dependencies and static imports, not only optional hooks. See `docs/google-services-zero-percent-fix.md` and `src/services/googleOfficialClients.js`.
 
-
 ## Google Services zero-score fix
 
 This version uses official Google SDK packages in executable runtime code: `@google/generative-ai`, `googleapis`, `firebase`, `firebase-admin`, `@google-cloud/bigquery`, `@google-cloud/logging`, and `@google-cloud/functions-framework`. See `docs/google-services-fix.md` and `/api/google/sdk-status`.
-
 
 BallotGuide is a complete Challenge 2 project: an accessible, nonpartisan assistant that helps users understand election processes, timelines, documents, reminders, and next steps in an interactive and easy-to-follow way.
 
@@ -53,28 +51,28 @@ cp .env.example .env
 
 Supported variables:
 
-| Variable | Purpose |
-| --- | --- |
-| `PORT` | Server port. Default: `3000`. |
-| `NODE_ENV` | Runtime mode. |
-| `GEMINI_API_KEY` | Enables Gemini-enhanced answers on `/api/assistant`. |
-| `GEMINI_MODEL` | Defaults to `gemini-2.5-flash`. |
-| `GOOGLE_CIVIC_API_KEY` | Enables supported US election lookup. |
-| `GOOGLE_SHEETS_API_KEY` | Enables reading a public/configured research sheet. |
-| `GOOGLE_SHEETS_ID` | Spreadsheet ID for research/config rows. |
-| `GOOGLE_SHEETS_RANGE` | Defaults to `Research!A1:F200`. |
-| `GOOGLE_DRIVE_API_KEY` | Enables listing official research files in a configured Drive folder. |
-| `GOOGLE_DRIVE_FOLDER_ID` | Drive folder ID for source snapshots. |
-| `GOOGLE_ANALYTICS_ID` | Optional GA4 measurement ID. Questions and addresses are not sent as analytics payloads. |
-| `PUBLIC_GOOGLE_MAPS_API_KEY` | Optional public, referrer-restricted browser key. The app also works with no-key Maps search links. |
-| `GOOGLE_CLOUD_PROJECT` | Optional Google Cloud project for BigQuery/Cloud Run production paths. |
-| `GOOGLE_CLOUD_ACCESS_TOKEN` | Optional server-side bearer token for BigQuery insertAll demo-to-live path. |
-| `BIGQUERY_DATASET` / `BIGQUERY_TABLE` | Optional aggregate metrics destination. |
-| `ADMIN_EXPORT_TOKEN` | Required for live BigQuery export route when cloud credentials are configured. |
-| `GOOGLE_CLOUD_FUNCTION_URL` | Optional deployed Cloud Function URL for admin workflows. |
-| `FIREBASE_PROJECT_ID` / `FIREBASE_WEB_API_KEY` / `FIREBASE_APP_ID` | Optional browser-safe Firebase config. |
-| `SENTRY_DSN` | Optional production error tracking configuration hook. |
-| `ALLOWED_ORIGIN` | Optional production CORS allowlist. |
+| Variable                                                           | Purpose                                                                                             |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `PORT`                                                             | Server port. Default: `3000`.                                                                       |
+| `NODE_ENV`                                                         | Runtime mode.                                                                                       |
+| `GEMINI_API_KEY`                                                   | Enables Gemini-enhanced answers on `/api/assistant`.                                                |
+| `GEMINI_MODEL`                                                     | Defaults to `gemini-2.5-flash`.                                                                     |
+| `GOOGLE_CIVIC_API_KEY`                                             | Enables supported US election lookup.                                                               |
+| `GOOGLE_SHEETS_API_KEY`                                            | Enables reading a public/configured research sheet.                                                 |
+| `GOOGLE_SHEETS_ID`                                                 | Spreadsheet ID for research/config rows.                                                            |
+| `GOOGLE_SHEETS_RANGE`                                              | Defaults to `Research!A1:F200`.                                                                     |
+| `GOOGLE_DRIVE_API_KEY`                                             | Enables listing official research files in a configured Drive folder.                               |
+| `GOOGLE_DRIVE_FOLDER_ID`                                           | Drive folder ID for source snapshots.                                                               |
+| `GOOGLE_ANALYTICS_ID`                                              | Optional GA4 measurement ID. Questions and addresses are not sent as analytics payloads.            |
+| `PUBLIC_GOOGLE_MAPS_API_KEY`                                       | Optional public, referrer-restricted browser key. The app also works with no-key Maps search links. |
+| `GOOGLE_CLOUD_PROJECT`                                             | Optional Google Cloud project for BigQuery/Cloud Run production paths.                              |
+| `GOOGLE_CLOUD_ACCESS_TOKEN`                                        | Optional server-side bearer token for BigQuery insertAll demo-to-live path.                         |
+| `BIGQUERY_DATASET` / `BIGQUERY_TABLE`                              | Optional aggregate metrics destination.                                                             |
+| `ADMIN_EXPORT_TOKEN`                                               | Required for live BigQuery export route when cloud credentials are configured.                      |
+| `GOOGLE_CLOUD_FUNCTION_URL`                                        | Optional deployed Cloud Function URL for admin workflows.                                           |
+| `FIREBASE_PROJECT_ID` / `FIREBASE_WEB_API_KEY` / `FIREBASE_APP_ID` | Optional browser-safe Firebase config.                                                              |
+| `SENTRY_DSN`                                                       | Optional production error tracking configuration hook.                                              |
+| `ALLOWED_ORIGIN`                                                   | Optional production CORS allowlist.                                                                 |
 
 ## Project structure
 
@@ -95,27 +93,27 @@ Dockerfile                 Multi-stage container build
 
 ## API overview
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/health` | Health check and configured Google service status. |
-| GET | `/api/client-config` | Safe browser runtime config and privacy settings. |
-| GET | `/api/cache-stats` | Cache and runtime metrics. Alias: `/api/metrics`. |
-| GET | `/api/knowledge` | Public timeline, jurisdictions, sources, personas, prompts, glossary. |
-| POST | `/api/assistant` | Source-grounded election-process answer. |
-| GET | `/api/civic/elections` | Google Civic election list when configured; demo fallback otherwise. |
-| POST | `/api/civic/voter-info` | Google Civic voter info for supported US addresses; demo fallback otherwise. |
-| GET | `/api/calendar-links` | No-auth Google Calendar reminder-template links. |
-| GET | `/api/research-sheet` | Google Sheets research/config rows when configured; demo fallback otherwise. |
-| GET | `/api/google/drive-research` | Google Drive research files when configured; demo fallback otherwise. |
-| GET | `/api/google/status` | Complete Google service registry and configured/demo status. |
-| GET | `/api/google/firebase-config` | Browser-safe Firebase config and Firestore rules metadata. |
-| GET | `/api/google/bigquery/schema` | BigQuery aggregate metrics schema. |
-| POST | `/api/google/bigquery/export` | Demo or protected live aggregate metrics export. |
-| GET | `/api/google/cloud-functions` | Cloud Functions deployment spec. |
-| GET | `/api/google/cloud-readiness` | Combined Google Cloud readiness payload. |
-| GET | `/api/audit/final` | Multi-agent final readiness audit. |
-| GET | `/api/openapi` | OpenAPI 3.0.3 specification. |
-| GET | `/docs` | Human-readable API documentation page. |
+| Method | Path                          | Purpose                                                                      |
+| ------ | ----------------------------- | ---------------------------------------------------------------------------- |
+| GET    | `/api/health`                 | Health check and configured Google service status.                           |
+| GET    | `/api/client-config`          | Safe browser runtime config and privacy settings.                            |
+| GET    | `/api/cache-stats`            | Cache and runtime metrics. Alias: `/api/metrics`.                            |
+| GET    | `/api/knowledge`              | Public timeline, jurisdictions, sources, personas, prompts, glossary.        |
+| POST   | `/api/assistant`              | Source-grounded election-process answer.                                     |
+| GET    | `/api/civic/elections`        | Google Civic election list when configured; demo fallback otherwise.         |
+| POST   | `/api/civic/voter-info`       | Google Civic voter info for supported US addresses; demo fallback otherwise. |
+| GET    | `/api/calendar-links`         | No-auth Google Calendar reminder-template links.                             |
+| GET    | `/api/research-sheet`         | Google Sheets research/config rows when configured; demo fallback otherwise. |
+| GET    | `/api/google/drive-research`  | Google Drive research files when configured; demo fallback otherwise.        |
+| GET    | `/api/google/status`          | Complete Google service registry and configured/demo status.                 |
+| GET    | `/api/google/firebase-config` | Browser-safe Firebase config and Firestore rules metadata.                   |
+| GET    | `/api/google/bigquery/schema` | BigQuery aggregate metrics schema.                                           |
+| POST   | `/api/google/bigquery/export` | Demo or protected live aggregate metrics export.                             |
+| GET    | `/api/google/cloud-functions` | Cloud Functions deployment spec.                                             |
+| GET    | `/api/google/cloud-readiness` | Combined Google Cloud readiness payload.                                     |
+| GET    | `/api/audit/final`            | Multi-agent final readiness audit.                                           |
+| GET    | `/api/openapi`                | OpenAPI 3.0.3 specification.                                                 |
+| GET    | `/docs`                       | Human-readable API documentation page.                                       |
 
 Example assistant request:
 
@@ -130,14 +128,14 @@ Example assistant request:
 
 ## Jurisdiction coverage
 
-| Jurisdiction | Coverage |
-| --- | --- |
-| India | ECI registration, voter services, voting, MCC, nomination, EVM/VVPAT, cVIGIL. |
-| United States | Vote.gov registration, USAGov voting methods, NASS local lookup, Google Civic demo/live lookup. |
-| Brazil | TSE process, registration expectations, candidate/campaign/voting/counting overview. |
-| Indonesia | KPU and Info Pemilu process, voter registration list, voting, public counting, tiered recapitulation. |
-| Mexico | INE role, voter credential, electoral registry, polling/voting and result-verification overview. |
-| Global | Transferable process checklist with reminders to verify local authority rules. |
+| Jurisdiction  | Coverage                                                                                              |
+| ------------- | ----------------------------------------------------------------------------------------------------- |
+| India         | ECI registration, voter services, voting, MCC, nomination, EVM/VVPAT, cVIGIL.                         |
+| United States | Vote.gov registration, USAGov voting methods, NASS local lookup, Google Civic demo/live lookup.       |
+| Brazil        | TSE process, registration expectations, candidate/campaign/voting/counting overview.                  |
+| Indonesia     | KPU and Info Pemilu process, voter registration list, voting, public counting, tiered recapitulation. |
+| Mexico        | INE role, voter credential, electoral registry, polling/voting and result-verification overview.      |
+| Global        | Transferable process checklist with reminders to verify local authority rules.                        |
 
 ## Evaluation criteria mapping
 
@@ -225,4 +223,5 @@ docker run --rm -p 3000:3000 ballotguide
 ## Research scope and limitation
 
 BallotGuide is process education, not legal advice and not an official election authority. Exact dates, eligibility, voter-list status, ID rules, ballot formats, and polling locations must be verified with the relevant election authority. Research sources are documented in `docs/research.md` and were last checked on 2026-04-27.
+
 # election-bot

@@ -19,20 +19,23 @@ export function applySecurityHeaders(res) {
     'https://www.google-analytics.com',
     'https://region1.google-analytics.com'
   ];
-  res.setHeader('Content-Security-Policy', [
-    "default-src 'self'",
-    "base-uri 'none'",
-    "frame-ancestors 'none'",
-    "form-action 'self'",
-    "img-src 'self' data: https://www.google-analytics.com",
-    "font-src 'self'",
-    "style-src 'self' 'unsafe-inline'",
-    "script-src 'self' https://www.googletagmanager.com",
-    `connect-src ${connectSrc.join(' ')}`,
-    "worker-src 'self'",
-    "manifest-src 'self'",
-    'upgrade-insecure-requests'
-  ].join('; '));
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "base-uri 'none'",
+      "frame-ancestors 'none'",
+      "form-action 'self'",
+      "img-src 'self' data: https://www.google-analytics.com",
+      "font-src 'self'",
+      "style-src 'self' 'unsafe-inline'",
+      "script-src 'self' https://www.googletagmanager.com",
+      `connect-src ${connectSrc.join(' ')}`,
+      "worker-src 'self'",
+      "manifest-src 'self'",
+      'upgrade-insecure-requests'
+    ].join('; ')
+  );
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');

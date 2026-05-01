@@ -13,7 +13,9 @@ test('Google Maps links are generated without exposing API keys', () => {
 
 test('Civic polling locations can be enriched with Google Maps links', () => {
   const enriched = addMapsLinks({
-    pollingLocations: [{ address: { locationName: 'School', line1: '1 Main St', city: 'Austin', state: 'TX', zip: '78701' } }]
+    pollingLocations: [
+      { address: { locationName: 'School', line1: '1 Main St', city: 'Austin', state: 'TX', zip: '78701' } }
+    ]
   });
   assert.match(enriched.pollingLocations[0].googleMapsUrl, /google\.com\/maps\/search/);
 });

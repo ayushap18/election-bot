@@ -29,7 +29,8 @@ export function buildDefaultCalendarLinks(electionDate) {
       date,
       url: buildGoogleCalendarLink({
         title: 'Election prep: verify registration and polling place',
-        details: 'Use official election authority resources to confirm voter list status, polling place, ID/documents, and poll hours.',
+        details:
+          'Use official election authority resources to confirm voter list status, polling place, ID/documents, and poll hours.',
         date,
         hour: 9
       })
@@ -39,7 +40,8 @@ export function buildDefaultCalendarLinks(electionDate) {
       date,
       url: buildGoogleCalendarLink({
         title: 'Voting day reminder',
-        details: 'Carry accepted documents, arrive during official poll hours, and ask polling officials for procedural help if needed.',
+        details:
+          'Carry accepted documents, arrive during official poll hours, and ask polling officials for procedural help if needed.',
         date,
         hour: 8
       })

@@ -12,7 +12,9 @@ export async function initBrowserGoogleServices(config = {}) {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
     document.head.appendChild(script);
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(){ window.dataLayer.push(arguments); };
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
     window.gtag('js', new Date());
     window.gtag('config', gaId, { anonymize_ip: true, allow_google_signals: false });
     result.analytics = true;

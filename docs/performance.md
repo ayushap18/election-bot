@@ -23,9 +23,9 @@ npm run test:load
 
 Targets in local fallback mode:
 
-| Endpoint | Target |
-| --- | --- |
-| `GET /api/knowledge` | p95 under 250 ms |
+| Endpoint              | Target                          |
+| --------------------- | ------------------------------- |
+| `GET /api/knowledge`  | p95 under 250 ms                |
 | `POST /api/assistant` | p95 under 250 ms without Gemini |
 
 Gemini and Civic live calls are network-bound, so production monitoring should track those separately.

@@ -12,7 +12,17 @@ const STATIC_ASSETS = [
   '/offline.html',
   '/icons/icon.svg'
 ];
-const CACHEABLE_APIS = new Set(['/api/knowledge', '/api/client-config', '/api/config', '/api/health', '/api/openapi', '/api/google/status', '/api/google/bigquery/schema', '/api/google/cloud-functions', '/api/audit/final']);
+const CACHEABLE_APIS = new Set([
+  '/api/knowledge',
+  '/api/client-config',
+  '/api/config',
+  '/api/health',
+  '/api/openapi',
+  '/api/google/status',
+  '/api/google/bigquery/schema',
+  '/api/google/cloud-functions',
+  '/api/audit/final'
+]);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(STATIC_CACHE).then((cache) => cache.addAll(STATIC_ASSETS)));
@@ -21,7 +31,9 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => !key.startsWith(VERSION)).map((key) => caches.delete(key))))
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => !key.startsWith(VERSION)).map((key) => caches.delete(key))))
   );
   self.clients.claim();
 });
@@ -29,10 +41,12 @@ self.addEventListener('activate', (event) => {
 async function staleWhileRevalidate(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
-  const network = fetch(request).then((response) => {
-    if (response.ok) cache.put(request, response.clone());
-    return response;
-  }).catch(() => cached);
+  const network = fetch(request)
+    .then((response) => {
+      if (response.ok) cache.put(request, response.clone());
+      return response;
+    })
+    .catch(() => cached);
   return cached || network;
 }
 

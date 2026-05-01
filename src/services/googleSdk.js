@@ -71,7 +71,12 @@ export async function getGoogleSdkRuntimeStatus() {
  * Uses the official @google/generative-ai SDK to generate a grounded answer.
  * @param {{prompt: string, apiKey?: string, model?: string, timeoutMs?: number}} params
  */
-export async function generateWithGeminiSdk({ prompt, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || 'gemini-2.5-flash', timeoutMs = SDK_TIMEOUT_MS }) {
+export async function generateWithGeminiSdk({
+  prompt,
+  apiKey = process.env.GEMINI_API_KEY,
+  model = process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+  timeoutMs = SDK_TIMEOUT_MS
+}) {
   if (!apiKey) return { used: false, reason: 'GEMINI_API_KEY is not configured.' };
   try {
     const module = await import('@google/generative-ai');
@@ -93,7 +98,10 @@ export async function generateWithGeminiSdk({ prompt, apiKey = process.env.GEMIN
  * Uses googleapis to call Civic Information elections.electionQuery.
  * @param {{apiKey?: string, timeoutMs?: number}} params
  */
-export async function listCivicElectionsWithGoogleApis({ apiKey = process.env.GOOGLE_CIVIC_API_KEY, timeoutMs = SDK_TIMEOUT_MS } = {}) {
+export async function listCivicElectionsWithGoogleApis({
+  apiKey = process.env.GOOGLE_CIVIC_API_KEY,
+  timeoutMs = SDK_TIMEOUT_MS
+} = {}) {
   if (!apiKey) return { used: false, reason: 'GOOGLE_CIVIC_API_KEY is not configured.' };
   try {
     const { google } = await import('googleapis');
@@ -109,12 +117,18 @@ export async function listCivicElectionsWithGoogleApis({ apiKey = process.env.GO
  * Uses googleapis to call Civic Information voterinfo.query.
  * @param {{address: string, electionId?: string, apiKey?: string, timeoutMs?: number}} params
  */
-export async function fetchVoterInfoWithGoogleApis({ address, electionId, apiKey = process.env.GOOGLE_CIVIC_API_KEY, timeoutMs = SDK_TIMEOUT_MS }) {
+export async function fetchVoterInfoWithGoogleApis({
+  address,
+  electionId,
+  apiKey = process.env.GOOGLE_CIVIC_API_KEY,
+  timeoutMs = SDK_TIMEOUT_MS
+}) {
   if (!apiKey) return { used: false, reason: 'GOOGLE_CIVIC_API_KEY is not configured.' };
   try {
     const { google } = await import('googleapis');
     const civicinfo = google.civicinfo({ version: 'v2', auth: apiKey });
-    const response = await withTimeout(civicinfo.voterinfo.query({ address, electionId }), timeoutMs);
+    const civicinfoClient = /** @type {any} */ (civicinfo);
+    const response = await withTimeout(civicinfoClient.voterinfo.query({ address, electionId }), timeoutMs);
     return { used: true, provider: 'googleapis.civicinfo', data: response.data };
   } catch (error) {
     return { used: false, provider: 'googleapis.civicinfo', reason: shortError(error) };
@@ -125,13 +139,24 @@ export async function fetchVoterInfoWithGoogleApis({ address, electionId, apiKey
  * Uses googleapis to read research/configuration rows from Google Sheets.
  * @param {{spreadsheetId?: string, range?: string, apiKey?: string, timeoutMs?: number}} params
  */
-export async function getSheetValuesWithGoogleApis({ spreadsheetId = process.env.GOOGLE_SHEETS_ID, range = process.env.GOOGLE_SHEETS_RANGE || 'Research!A1:F200', apiKey = process.env.GOOGLE_SHEETS_API_KEY, timeoutMs = SDK_TIMEOUT_MS } = {}) {
-  if (!spreadsheetId || !apiKey) return { used: false, reason: 'GOOGLE_SHEETS_API_KEY or GOOGLE_SHEETS_ID is not configured.' };
+export async function getSheetValuesWithGoogleApis({
+  spreadsheetId = process.env.GOOGLE_SHEETS_ID,
+  range = process.env.GOOGLE_SHEETS_RANGE || 'Research!A1:F200',
+  apiKey = process.env.GOOGLE_SHEETS_API_KEY,
+  timeoutMs = SDK_TIMEOUT_MS
+} = {}) {
+  if (!spreadsheetId || !apiKey)
+    return { used: false, reason: 'GOOGLE_SHEETS_API_KEY or GOOGLE_SHEETS_ID is not configured.' };
   try {
     const { google } = await import('googleapis');
     const sheets = google.sheets({ version: 'v4', auth: apiKey });
     const response = await withTimeout(sheets.spreadsheets.values.get({ spreadsheetId, range }), timeoutMs);
-    return { used: true, provider: 'googleapis.sheets', values: response.data.values || [], range: response.data.range || range };
+    return {
+      used: true,
+      provider: 'googleapis.sheets',
+      values: response.data.values || [],
+      range: response.data.range || range
+    };
   } catch (error) {
     return { used: false, provider: 'googleapis.sheets', reason: shortError(error) };
   }
@@ -141,16 +166,24 @@ export async function getSheetValuesWithGoogleApis({ spreadsheetId = process.env
  * Uses googleapis to list approved Google Drive research files.
  * @param {{folderId?: string, apiKey?: string, timeoutMs?: number}} params
  */
-export async function listDriveFilesWithGoogleApis({ folderId = process.env.GOOGLE_DRIVE_FOLDER_ID, apiKey = process.env.GOOGLE_DRIVE_API_KEY, timeoutMs = SDK_TIMEOUT_MS } = {}) {
-  if (!folderId || !apiKey) return { used: false, reason: 'GOOGLE_DRIVE_API_KEY or GOOGLE_DRIVE_FOLDER_ID is not configured.' };
+export async function listDriveFilesWithGoogleApis({
+  folderId = process.env.GOOGLE_DRIVE_FOLDER_ID,
+  apiKey = process.env.GOOGLE_DRIVE_API_KEY,
+  timeoutMs = SDK_TIMEOUT_MS
+} = {}) {
+  if (!folderId || !apiKey)
+    return { used: false, reason: 'GOOGLE_DRIVE_API_KEY or GOOGLE_DRIVE_FOLDER_ID is not configured.' };
   try {
     const { google } = await import('googleapis');
     const drive = google.drive({ version: 'v3', auth: apiKey });
-    const response = await withTimeout(drive.files.list({
-      q: `'${folderId.replaceAll("'", '')}' in parents and trashed=false`,
-      fields: 'files(id,name,mimeType,webViewLink)',
-      pageSize: 50
-    }), timeoutMs);
+    const response = await withTimeout(
+      drive.files.list({
+        q: `'${folderId.replaceAll("'", '')}' in parents and trashed=false`,
+        fields: 'files(id,name,mimeType,webViewLink)',
+        pageSize: 50
+      }),
+      timeoutMs
+    );
     return { used: true, provider: 'googleapis.drive', files: response.data.files || [] };
   } catch (error) {
     return { used: false, provider: 'googleapis.drive', reason: shortError(error) };
@@ -161,13 +194,25 @@ export async function listDriveFilesWithGoogleApis({ folderId = process.env.GOOG
  * Uses @google-cloud/bigquery for aggregate analytics export under ADC.
  * @param {{rows: Record<string, unknown>[], projectId?: string, datasetId?: string, tableId?: string, timeoutMs?: number}} params
  */
-export async function insertRowsWithBigQuerySdk({ rows, projectId = process.env.GOOGLE_CLOUD_PROJECT, datasetId = process.env.BIGQUERY_DATASET, tableId = process.env.BIGQUERY_TABLE, timeoutMs = SDK_TIMEOUT_MS }) {
-  if (!projectId || !datasetId || !tableId) return { used: false, reason: 'GOOGLE_CLOUD_PROJECT, BIGQUERY_DATASET, or BIGQUERY_TABLE is not configured.' };
+export async function insertRowsWithBigQuerySdk({
+  rows,
+  projectId = process.env.GOOGLE_CLOUD_PROJECT,
+  datasetId = process.env.BIGQUERY_DATASET,
+  tableId = process.env.BIGQUERY_TABLE,
+  timeoutMs = SDK_TIMEOUT_MS
+}) {
+  if (!projectId || !datasetId || !tableId)
+    return { used: false, reason: 'GOOGLE_CLOUD_PROJECT, BIGQUERY_DATASET, or BIGQUERY_TABLE is not configured.' };
   try {
     const { BigQuery } = await import('@google-cloud/bigquery');
     const bigquery = new BigQuery({ projectId });
     await withTimeout(bigquery.dataset(datasetId).table(tableId).insert(rows), timeoutMs);
-    return { used: true, provider: '@google-cloud/bigquery', inserted: rows.length, table: `${projectId}.${datasetId}.${tableId}` };
+    return {
+      used: true,
+      provider: '@google-cloud/bigquery',
+      inserted: rows.length,
+      table: `${projectId}.${datasetId}.${tableId}`
+    };
   } catch (error) {
     return { used: false, provider: '@google-cloud/bigquery', reason: shortError(error) };
   }
@@ -177,7 +222,11 @@ export async function insertRowsWithBigQuerySdk({ rows, projectId = process.env.
  * Uses firebase-admin to initialize Firebase and optionally write an audit snapshot.
  * @param {{collection?: string, documentId?: string, data?: Record<string, unknown>}} params
  */
-export async function writeFirestoreAuditSnapshot({ collection = 'auditSnapshots', documentId = `snapshot-${Date.now()}`, data = {} } = {}) {
+export async function writeFirestoreAuditSnapshot({
+  collection = 'auditSnapshots',
+  documentId = `snapshot-${Date.now()}`,
+  data = {}
+} = {}) {
   if (!process.env.FIREBASE_PROJECT_ID) return { used: false, reason: 'FIREBASE_PROJECT_ID is not configured.' };
   try {
     const appModule = await import('firebase-admin/app');
@@ -185,7 +234,10 @@ export async function writeFirestoreAuditSnapshot({ collection = 'auditSnapshots
     const apps = appModule.getApps();
     const app = apps.length ? apps[0] : appModule.initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID });
     const db = firestoreModule.getFirestore(app);
-    await db.collection(collection).doc(documentId).set({ ...data, updatedAt: new Date().toISOString() }, { merge: true });
+    await db
+      .collection(collection)
+      .doc(documentId)
+      .set({ ...data, updatedAt: new Date().toISOString() }, { merge: true });
     return { used: true, provider: 'firebase-admin/firestore', collection, documentId };
   } catch (error) {
     return { used: false, provider: 'firebase-admin/firestore', reason: shortError(error) };

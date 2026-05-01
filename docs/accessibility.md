@@ -51,9 +51,9 @@ Manual checks before submission:
 
 ## WCAG mapping
 
-| Area | Implementation |
-| --- | --- |
-| Perceivable | High contrast, large text, dark mode, semantic headings, labels. |
-| Operable | Keyboard controls, skip link, visible focus, reduced motion. |
+| Area           | Implementation                                                            |
+| -------------- | ------------------------------------------------------------------------- |
+| Perceivable    | High contrast, large text, dark mode, semantic headings, labels.          |
+| Operable       | Keyboard controls, skip link, visible focus, reduced motion.              |
 | Understandable | Plain-language step cards, glossary, warning messages, language selector. |
-| Robust | Semantic HTML, ARIA live regions, no unsafe HTML injection. |
+| Robust         | Semantic HTML, ARIA live regions, no unsafe HTML injection.               |

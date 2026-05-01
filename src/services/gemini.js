@@ -5,7 +5,10 @@ const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models
 
 function extractText(data) {
   const parts = data?.candidates?.[0]?.content?.parts || [];
-  return parts.map((part) => part.text || '').join('\n').trim();
+  return parts
+    .map((part) => part.text || '')
+    .join('\n')
+    .trim();
 }
 
 function safeParseJson(text) {
@@ -15,7 +18,11 @@ function safeParseJson(text) {
   } catch {
     const match = text.match(/\{[\s\S]*\}/);
     if (!match) return null;
-    try { return JSON.parse(match[0]); } catch { return null; }
+    try {
+      return JSON.parse(match[0]);
+    } catch {
+      return null;
+    }
   }
 }
 
@@ -46,14 +53,28 @@ export async function askGemini({ prompt, timeoutMs = 8000 }) {
     });
     if (!response.ok) {
       const message = await response.text();
-      return { error: `Gemini request failed with ${response.status}`, detail: message.slice(0, 240), googleSdkFallbackReason: sdk.reason || null };
+      return {
+        error: `Gemini request failed with ${response.status}`,
+        detail: message.slice(0, 240),
+        googleSdkFallbackReason: sdk.reason || null
+      };
     }
     const data = await response.json();
     const text = extractText(data);
     const parsed = safeParseJson(text);
-    return parsed || { raw: text, googleProvider: 'generativelanguage.googleapis.com REST fallback', googleSdkFallbackReason: sdk.reason || null };
+    return (
+      parsed || {
+        raw: text,
+        googleProvider: 'generativelanguage.googleapis.com REST fallback',
+        googleSdkFallbackReason: sdk.reason || null
+      }
+    );
   } catch (error) {
-    return { error: 'Gemini request failed or timed out.', detail: error.message, googleSdkFallbackReason: sdk.reason || null };
+    return {
+      error: 'Gemini request failed or timed out.',
+      detail: error.message,
+      googleSdkFallbackReason: sdk.reason || null
+    };
   } finally {
     clearTimeout(timer);
   }

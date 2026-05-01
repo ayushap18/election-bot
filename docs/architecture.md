@@ -16,22 +16,22 @@ Browser UI
 
 ## Module boundaries
 
-| Module | Responsibility |
-| --- | --- |
-| `src/server.js` | HTTP routing, static serving, API handlers, ETags, cache headers. |
-| `src/core/assistant.js` | Stage retrieval, persona formatting, guardrails, Gemini prompt creation, local fallback. |
-| `src/data/electionKnowledge.js` | Jurisdictions, sources, timeline cards, glossary, prompts. |
-| `src/data/openapi.js` | JSON OpenAPI spec served by `/api/openapi`. |
-| `src/services/gemini.js` | Optional Gemini API call and response normalization. |
-| `src/services/civic.js` | Optional Google Civic calls and demo-mode fallback. |
-| `src/services/calendar.js` | Google Calendar template links. |
-| `src/services/googleSheets.js` | Optional Sheets API read path. |
-| `src/services/googleDrive.js` | Optional Drive API folder/file metadata read path. |
-| `src/services/maps.js` | Safe Google Maps search URL enrichment. |
-| `src/utils/security.js` | Security headers, CORS, JSON responses. |
-| `src/utils/validation.js` | Input validation and HTML escaping. |
-| `src/utils/cache.js` | TTL cache and stats. |
-| `src/utils/observability.js` | Structured logs, route timings, public runtime config. |
+| Module                          | Responsibility                                                                           |
+| ------------------------------- | ---------------------------------------------------------------------------------------- |
+| `src/server.js`                 | HTTP routing, static serving, API handlers, ETags, cache headers.                        |
+| `src/core/assistant.js`         | Stage retrieval, persona formatting, guardrails, Gemini prompt creation, local fallback. |
+| `src/data/electionKnowledge.js` | Jurisdictions, sources, timeline cards, glossary, prompts.                               |
+| `src/data/openapi.js`           | JSON OpenAPI spec served by `/api/openapi`.                                              |
+| `src/services/gemini.js`        | Optional Gemini API call and response normalization.                                     |
+| `src/services/civic.js`         | Optional Google Civic calls and demo-mode fallback.                                      |
+| `src/services/calendar.js`      | Google Calendar template links.                                                          |
+| `src/services/googleSheets.js`  | Optional Sheets API read path.                                                           |
+| `src/services/googleDrive.js`   | Optional Drive API folder/file metadata read path.                                       |
+| `src/services/maps.js`          | Safe Google Maps search URL enrichment.                                                  |
+| `src/utils/security.js`         | Security headers, CORS, JSON responses.                                                  |
+| `src/utils/validation.js`       | Input validation and HTML escaping.                                                      |
+| `src/utils/cache.js`            | TTL cache and stats.                                                                     |
+| `src/utils/observability.js`    | Structured logs, route timings, public runtime config.                                   |
 
 ## Design principles
 

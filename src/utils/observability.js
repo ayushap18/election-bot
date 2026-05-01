@@ -90,7 +90,8 @@ export async function measure(task) {
  * Reads public runtime configuration. Server-only secrets are never returned.
  */
 export function publicRuntimeConfig() {
-  const gaId = process.env.PUBLIC_GA_MEASUREMENT_ID || process.env.GOOGLE_ANALYTICS_ID || process.env.GA_MEASUREMENT_ID || '';
+  const gaId =
+    process.env.PUBLIC_GA_MEASUREMENT_ID || process.env.GOOGLE_ANALYTICS_ID || process.env.GA_MEASUREMENT_ID || '';
   const validGaId = /^G-[A-Z0-9]+$/i.test(gaId) ? gaId : '';
   return {
     appVersion: APP_VERSION,

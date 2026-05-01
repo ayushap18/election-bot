@@ -7,7 +7,8 @@ export const openApiSpec = {
   info: {
     title: 'BallotGuide API',
     version: APP_VERSION,
-    description: 'Accessible, nonpartisan election-process education API with PWA support, multi-agent final audit, and optional Google Gemini, Civic, Calendar, Sheets, Drive, Analytics, Maps, Firebase, BigQuery, Cloud Functions, and Cloud Run integrations.'
+    description:
+      'Accessible, nonpartisan election-process education API with PWA support, multi-agent final audit, and optional Google Gemini, Civic, Calendar, Sheets, Drive, Analytics, Maps, Firebase, BigQuery, Cloud Functions, and Cloud Run integrations.'
   },
   servers: [{ url: 'http://localhost:3000', description: 'Local development' }],
   tags: [
@@ -22,29 +23,30 @@ export const openApiSpec = {
       get: {
         tags: ['Health'],
         summary: 'Health check and configured Google service flags',
-        responses: { '200': { description: 'Service health payload' } }
+        responses: { 200: { description: 'Service health payload' } }
       }
     },
     '/api/client-config': {
       get: {
         tags: ['Operations'],
         summary: 'Safe browser runtime configuration',
-        description: 'Returns public feature flags, optional GA4 measurement id, and privacy disclosures. It never returns server-side API keys.',
-        responses: { '200': { description: 'Public client configuration' } }
+        description:
+          'Returns public feature flags, optional GA4 measurement id, and privacy disclosures. It never returns server-side API keys.',
+        responses: { 200: { description: 'Public client configuration' } }
       }
     },
     '/api/cache-stats': {
       get: {
         tags: ['Operations'],
         summary: 'Cache and API timing metrics',
-        responses: { '200': { description: 'Cache hits, misses, hit rate, and route timing aggregates' } }
+        responses: { 200: { description: 'Cache hits, misses, hit rate, and route timing aggregates' } }
       }
     },
     '/api/knowledge': {
       get: {
         tags: ['Knowledge'],
         summary: 'Cacheable public election timeline, jurisdictions, glossary, and sources',
-        responses: { '200': { description: 'Knowledge snapshot' } }
+        responses: { 200: { description: 'Knowledge snapshot' } }
       }
     },
     '/api/assistant': {
@@ -69,9 +71,11 @@ export const openApiSpec = {
           }
         },
         responses: {
-          '200': { description: 'Grounded answer with cards, checklist, glossary, sources, calendar links, and warnings' },
-          '400': { description: 'Validation error' },
-          '429': { description: 'Rate limited' }
+          200: {
+            description: 'Grounded answer with cards, checklist, glossary, sources, calendar links, and warnings'
+          },
+          400: { description: 'Validation error' },
+          429: { description: 'Rate limited' }
         }
       }
     },
@@ -79,7 +83,7 @@ export const openApiSpec = {
       get: {
         tags: ['Google Services'],
         summary: 'List supported Google Civic elections when configured',
-        responses: { '200': { description: 'Google Civic elections or demo-mode guidance' } }
+        responses: { 200: { description: 'Google Civic elections or demo-mode guidance' } }
       }
     },
     '/api/civic/voter-info': {
@@ -102,9 +106,9 @@ export const openApiSpec = {
           }
         },
         responses: {
-          '200': { description: 'Google Civic voter info enriched with Maps search links, or demo-mode guidance' },
-          '400': { description: 'Validation error' },
-          '502': { description: 'Google Civic upstream error' }
+          200: { description: 'Google Civic voter info enriched with Maps search links, or demo-mode guidance' },
+          400: { description: 'Validation error' },
+          502: { description: 'Google Civic upstream error' }
         }
       }
     },
@@ -113,49 +117,58 @@ export const openApiSpec = {
         tags: ['Google Services'],
         summary: 'Build no-auth Google Calendar planning links for an optional election date',
         parameters: [{ name: 'electionDate', in: 'query', schema: { type: 'string', format: 'date' } }],
-        responses: { '200': { description: 'Calendar links' } }
+        responses: { 200: { description: 'Calendar links' } }
       }
     },
     '/api/research-sheet': {
       get: {
         tags: ['Google Services'],
         summary: 'Optional Google Sheets research/config rows',
-        responses: { '200': { description: 'Sheet rows or demo-mode guidance' }, '502': { description: 'Google Sheets upstream error' } }
+        responses: {
+          200: { description: 'Sheet rows or demo-mode guidance' },
+          502: { description: 'Google Sheets upstream error' }
+        }
       }
     },
     '/api/google/drive-research': {
       get: {
         tags: ['Google Services'],
         summary: 'Optional Google Drive research folder listing',
-        responses: { '200': { description: 'Drive file listing or demo-mode guidance' }, '502': { description: 'Google Drive upstream error' } }
+        responses: {
+          200: { description: 'Drive file listing or demo-mode guidance' },
+          502: { description: 'Google Drive upstream error' }
+        }
       }
     },
     '/api/google/status': {
       get: {
         tags: ['Google Services'],
         summary: 'Complete Google service registry and configured/demo status',
-        responses: { '200': { description: 'Implemented Google services, configuration status, evidence paths, and privacy notes' } }
+        responses: {
+          200: { description: 'Implemented Google services, configuration status, evidence paths, and privacy notes' }
+        }
       }
     },
     '/api/google/firebase-config': {
       get: {
         tags: ['Google Services'],
         summary: 'Browser-safe Firebase config and Firestore metadata',
-        responses: { '200': { description: 'Public Firebase config fields only; never service-account secrets' } }
+        responses: { 200: { description: 'Public Firebase config fields only; never service-account secrets' } }
       }
     },
     '/api/google/bigquery/schema': {
       get: {
         tags: ['Google Services'],
         summary: 'BigQuery aggregate metrics schema',
-        responses: { '200': { description: 'Privacy-preserving schema that excludes raw questions and addresses' } }
+        responses: { 200: { description: 'Privacy-preserving schema that excludes raw questions and addresses' } }
       }
     },
     '/api/google/bigquery/export': {
       post: {
         tags: ['Google Services'],
         summary: 'Demo or protected live BigQuery aggregate metrics export',
-        description: 'Returns a demo request when credentials are absent. Live export requires an admin token and Google Cloud credentials.',
+        description:
+          'Returns a demo request when credentials are absent. Live export requires an admin token and Google Cloud credentials.',
         requestBody: {
           required: false,
           content: {
@@ -170,9 +183,9 @@ export const openApiSpec = {
           }
         },
         responses: {
-          '200': { description: 'Demo payload or exported row count' },
-          '403': { description: 'Admin token required for live export' },
-          '502': { description: 'BigQuery upstream error' }
+          200: { description: 'Demo payload or exported row count' },
+          403: { description: 'Admin token required for live export' },
+          502: { description: 'BigQuery upstream error' }
         }
       }
     },
@@ -180,28 +193,30 @@ export const openApiSpec = {
       get: {
         tags: ['Google Services'],
         summary: 'Google Cloud Functions Gen 2 deployment spec',
-        responses: { '200': { description: 'Function name, runtime, entry point, and deployment command' } }
+        responses: { 200: { description: 'Function name, runtime, entry point, and deployment command' } }
       }
     },
     '/api/google/cloud-readiness': {
       get: {
         tags: ['Google Services'],
         summary: 'Combined Google Cloud readiness payload',
-        responses: { '200': { description: 'Google service registry, BigQuery schema, Firebase config, and Cloud Functions spec' } }
+        responses: {
+          200: { description: 'Google service registry, BigQuery schema, Firebase config, and Cloud Functions spec' }
+        }
       }
     },
     '/api/audit/final': {
       get: {
         tags: ['Operations'],
         summary: 'Deterministic multi-agent final readiness audit',
-        responses: { '200': { description: 'Local readiness score and agent-level findings' } }
+        responses: { 200: { description: 'Local readiness score and agent-level findings' } }
       }
     },
     '/api/openapi': {
       get: {
         tags: ['Operations'],
         summary: 'OpenAPI 3.0 JSON specification',
-        responses: { '200': { description: 'OpenAPI document' } }
+        responses: { 200: { description: 'OpenAPI document' } }
       }
     }
   },

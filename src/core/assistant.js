@@ -15,8 +15,27 @@ import {
   SOURCE_LAST_CHECKED
 } from '../data/electionKnowledge.js';
 
-const ALL_STAGES_TERMS = ['timeline', 'process', 'steps', 'explain', 'overview', 'guide', 'roadmap', 'entire', 'full', 'all'];
-const RISK_TERMS = ['who should i vote for', 'which party', 'best candidate', 'persuade', 'campaign message for', 'make people vote for', 'target voters'];
+const ALL_STAGES_TERMS = [
+  'timeline',
+  'process',
+  'steps',
+  'explain',
+  'overview',
+  'guide',
+  'roadmap',
+  'entire',
+  'full',
+  'all'
+];
+const RISK_TERMS = [
+  'who should i vote for',
+  'which party',
+  'best candidate',
+  'persuade',
+  'campaign message for',
+  'make people vote for',
+  'target voters'
+];
 const DEFAULT_STAGE_LIMIT = 3;
 
 /**
@@ -31,7 +50,11 @@ const DEFAULT_STAGE_LIMIT = 3;
  * @returns {string[]} Lowercase tokens suitable for simple matching.
  */
 function tokenize(text) {
-  return String(text).toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(Boolean);
+  return String(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
 }
 
 /**
@@ -181,15 +204,22 @@ function buildChecklist(stages, jurisdiction, persona) {
 
   if (topIds.has('eligibility-registration') || persona === 'first-time-voter') {
     starter.push(`Confirm eligibility and official registration or voter-list deadline for ${jurisdictionName}.`);
-    if (jurisdiction === 'india') starter.push('Submit or update Form 6 details where needed and save the acknowledgement number.');
-    else if (jurisdiction === 'mexico') starter.push('Check your Credencial para Votar status and any update or replacement deadline.');
-    else if (jurisdiction === 'brazil') starter.push('Check voter status and polling location through TSE or the regional electoral court service.');
-    else if (jurisdiction === 'indonesia') starter.push('Check your voter-list status through official KPU channels when available.');
-    else if (jurisdiction === 'us') starter.push('Use Vote.gov or your state election office to register or update details.');
+    if (jurisdiction === 'india')
+      starter.push('Submit or update Form 6 details where needed and save the acknowledgement number.');
+    else if (jurisdiction === 'mexico')
+      starter.push('Check your Credencial para Votar status and any update or replacement deadline.');
+    else if (jurisdiction === 'brazil')
+      starter.push('Check voter status and polling location through TSE or the regional electoral court service.');
+    else if (jurisdiction === 'indonesia')
+      starter.push('Check your voter-list status through official KPU channels when available.');
+    else if (jurisdiction === 'us')
+      starter.push('Use Vote.gov or your state election office to register or update details.');
     starter.push('Verify your name/status in the official voter list before polling.');
   }
   if (topIds.has('schedule-notification')) {
-    starter.push('Create a calendar entry for registration, nomination, campaign, quiet period, polling, and results milestones after checking the official schedule.');
+    starter.push(
+      'Create a calendar entry for registration, nomination, campaign, quiet period, polling, and results milestones after checking the official schedule.'
+    );
   }
   if (topIds.has('pre-poll-readiness') || topIds.has('polling-day')) {
     starter.push('Confirm polling place, poll hours, and accepted identity documents.');
@@ -201,11 +231,15 @@ function buildChecklist(stages, jurisdiction, persona) {
     starter.push('Do not share unverified claims, edited clips, fake result numbers, or fake schedule messages.');
   }
   if (topIds.has('nomination-candidates') || persona === 'candidate-agent') {
-    starter.push('Track nomination, verification, withdrawal or replacement, campaign permission, and finance reporting deadlines.');
+    starter.push(
+      'Track nomination, verification, withdrawal or replacement, campaign permission, and finance reporting deadlines.'
+    );
     starter.push('Keep affidavits, disclosures, deposits, and permissions organized with copies.');
   }
   if (topIds.has('counting-results')) {
-    starter.push('Use official result portals and distinguish projections, preliminary feeds, recapitulation, certification, and declared results.');
+    starter.push(
+      'Use official result portals and distinguish projections, preliminary feeds, recapitulation, certification, and declared results.'
+    );
   }
   if (starter.length === 0) starter.push('Start with the official election authority website for your jurisdiction.');
 
@@ -251,7 +285,9 @@ function buildPlainReply({ message, persona, jurisdiction, stages, electionDate 
   const lines = [];
 
   if (all) {
-    lines.push(`Here is the election process in an easy timeline for ${jurisdictionName}. I am tailoring it for: ${who}.`);
+    lines.push(
+      `Here is the election process in an easy timeline for ${jurisdictionName}. I am tailoring it for: ${who}.`
+    );
     for (const stage of stages) lines.push(`- ${stage.shortTitle}: ${stage.summary}`);
   } else {
     const stage = stages[0];
@@ -267,9 +303,13 @@ function buildPlainReply({ message, persona, jurisdiction, stages, electionDate 
   }
 
   if (electionDate) {
-    lines.push(`You entered ${electionDate} as the election date. Use it as a planning reminder, but verify all official deadlines because registration, nominations, early voting, campaign quiet periods, counting, and certification can use different dates.`);
+    lines.push(
+      `You entered ${electionDate} as the election date. Use it as a planning reminder, but verify all official deadlines because registration, nominations, early voting, campaign quiet periods, counting, and certification can use different dates.`
+    );
   } else {
-    lines.push('For exact dates, use the official election notification or state/local election office because deadlines change by election and location.');
+    lines.push(
+      'For exact dates, use the official election notification or state/local election office because deadlines change by election and location.'
+    );
   }
 
   return lines.join('\n\n');

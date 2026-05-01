@@ -93,7 +93,8 @@ export function getGoogleServiceRegistry({ env = process.env } = {}) {
       id: 'drive',
       name: 'Google Drive API',
       category: 'productivity',
-      configured: has(env, 'GOOGLE_DRIVE_API_KEY', 'GOOGLE_DRIVE_FOLDER_ID') || Boolean(env.GOOGLE_DRIVE_RESEARCH_FOLDER_URL),
+      configured:
+        has(env, 'GOOGLE_DRIVE_API_KEY', 'GOOGLE_DRIVE_FOLDER_ID') || Boolean(env.GOOGLE_DRIVE_RESEARCH_FOLDER_URL),
       productionReady: true,
       clientExposed: false,
       evidence: ['src/services/googleDrive.js', 'src/services/drive.js', '/api/google/drive-research'],
@@ -164,10 +165,15 @@ export function getGoogleServiceRegistry({ env = process.env } = {}) {
       configured: has(env, 'GOOGLE_CLOUD_PROJECT', 'BIGQUERY_DATASET', 'BIGQUERY_TABLE', 'GOOGLE_CLOUD_ACCESS_TOKEN'),
       productionReady: true,
       clientExposed: false,
-      evidence: ['src/services/googleCloud.js', 'infra/bigquery/election_events_schema.json', '/api/google/bigquery/schema'],
+      evidence: [
+        'src/services/googleCloud.js',
+        'infra/bigquery/election_events_schema.json',
+        '/api/google/bigquery/schema'
+      ],
       env: ['GOOGLE_CLOUD_PROJECT', 'BIGQUERY_DATASET', 'BIGQUERY_TABLE', 'GOOGLE_CLOUD_ACCESS_TOKEN'],
       endpoint: '/api/google/bigquery/schema',
-      privacyNote: 'Exports aggregate product metrics only; raw questions, addresses, and political preferences are excluded.'
+      privacyNote:
+        'Exports aggregate product metrics only; raw questions, addresses, and political preferences are excluded.'
     },
     {
       id: 'cloud-functions',

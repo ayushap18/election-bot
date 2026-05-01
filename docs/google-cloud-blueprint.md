@@ -4,22 +4,22 @@ This blueprint explains the final-attempt Google architecture. The default app s
 
 ## Service Map
 
-| Google service | Project use | Runtime behavior without credentials | Security posture |
-| --- | --- | --- | --- |
-| Gemini API | Source-grounded answer enhancement | Deterministic local answer | Server-side key only |
-| Vertex AI / Google AI | Managed model upgrade path | Documented only | Workload identity recommended |
-| Civic Information API | Supported US election and voter-info lookup | Demo guidance | Address validation and server-side key |
-| Calendar | Reminder templates | Always available | No OAuth write access |
-| Sheets | Research/config/translation source | Demo guidance | Server-side read key |
-| Drive | Research evidence folder | Demo guidance or static folder link | Metadata only, no writes |
-| Analytics 4 | Page/API timing events | Disabled | No raw questions, addresses, or political preferences |
-| Maps | Polling-location wayfinding links | No-key search links | Optional referrer-restricted browser key |
-| Firebase Hosting | Static PWA hosting | Local server remains primary | Hosting headers configured |
-| Firestore | Optional consented preferences/audit snapshots | Disabled | Rules block vote choice, political preference, and street address fields |
-| BigQuery | Aggregate reliability metrics | Demo insert preview | Admin-token guard; sanitized schema |
-| Cloud Functions | HTTP adapter / scheduled admin jobs | Demo deployment spec | Same validation and headers as local server |
-| Cloud Run | Containerized API deployment | Docker works locally | Cloud Build config provided |
-| Cloud Logging | Structured runtime logs | JSON stdout locally | Logs redact messages, keys, tokens, and secrets |
+| Google service        | Project use                                    | Runtime behavior without credentials | Security posture                                                         |
+| --------------------- | ---------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------ |
+| Gemini API            | Source-grounded answer enhancement             | Deterministic local answer           | Server-side key only                                                     |
+| Vertex AI / Google AI | Managed model upgrade path                     | Documented only                      | Workload identity recommended                                            |
+| Civic Information API | Supported US election and voter-info lookup    | Demo guidance                        | Address validation and server-side key                                   |
+| Calendar              | Reminder templates                             | Always available                     | No OAuth write access                                                    |
+| Sheets                | Research/config/translation source             | Demo guidance                        | Server-side read key                                                     |
+| Drive                 | Research evidence folder                       | Demo guidance or static folder link  | Metadata only, no writes                                                 |
+| Analytics 4           | Page/API timing events                         | Disabled                             | No raw questions, addresses, or political preferences                    |
+| Maps                  | Polling-location wayfinding links              | No-key search links                  | Optional referrer-restricted browser key                                 |
+| Firebase Hosting      | Static PWA hosting                             | Local server remains primary         | Hosting headers configured                                               |
+| Firestore             | Optional consented preferences/audit snapshots | Disabled                             | Rules block vote choice, political preference, and street address fields |
+| BigQuery              | Aggregate reliability metrics                  | Demo insert preview                  | Admin-token guard; sanitized schema                                      |
+| Cloud Functions       | HTTP adapter / scheduled admin jobs            | Demo deployment spec                 | Same validation and headers as local server                              |
+| Cloud Run             | Containerized API deployment                   | Docker works locally                 | Cloud Build config provided                                              |
+| Cloud Logging         | Structured runtime logs                        | JSON stdout locally                  | Logs redact messages, keys, tokens, and secrets                          |
 
 ## BigQuery privacy contract
 

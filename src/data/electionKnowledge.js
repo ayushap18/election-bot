@@ -8,12 +8,48 @@ export const SOURCE_LAST_CHECKED = '2026-04-27';
  * @type {Array<{id: string, label: string, shortLabel: string, authority: string, languageHint: string}>}
  */
 export const jurisdictions = [
-  { id: 'india', label: 'India', shortLabel: 'India', authority: 'Election Commission of India (ECI)', languageHint: 'English / Hindi and regional languages' },
-  { id: 'us', label: 'United States', shortLabel: 'US', authority: 'State and local election offices, Vote.gov, NASS', languageHint: 'English / Spanish where offered locally' },
-  { id: 'brazil', label: 'Brazil', shortLabel: 'Brazil', authority: 'Tribunal Superior Eleitoral (TSE)', languageHint: 'Portuguese' },
-  { id: 'indonesia', label: 'Indonesia', shortLabel: 'Indonesia', authority: 'Komisi Pemilihan Umum (KPU)', languageHint: 'Bahasa Indonesia' },
-  { id: 'mexico', label: 'Mexico', shortLabel: 'Mexico', authority: 'Instituto Nacional Electoral (INE)', languageHint: 'Spanish' },
-  { id: 'global', label: 'General / compare', shortLabel: 'Compare', authority: 'Use your official election authority', languageHint: 'Plain language comparison' }
+  {
+    id: 'india',
+    label: 'India',
+    shortLabel: 'India',
+    authority: 'Election Commission of India (ECI)',
+    languageHint: 'English / Hindi and regional languages'
+  },
+  {
+    id: 'us',
+    label: 'United States',
+    shortLabel: 'US',
+    authority: 'State and local election offices, Vote.gov, NASS',
+    languageHint: 'English / Spanish where offered locally'
+  },
+  {
+    id: 'brazil',
+    label: 'Brazil',
+    shortLabel: 'Brazil',
+    authority: 'Tribunal Superior Eleitoral (TSE)',
+    languageHint: 'Portuguese'
+  },
+  {
+    id: 'indonesia',
+    label: 'Indonesia',
+    shortLabel: 'Indonesia',
+    authority: 'Komisi Pemilihan Umum (KPU)',
+    languageHint: 'Bahasa Indonesia'
+  },
+  {
+    id: 'mexico',
+    label: 'Mexico',
+    shortLabel: 'Mexico',
+    authority: 'Instituto Nacional Electoral (INE)',
+    languageHint: 'Spanish'
+  },
+  {
+    id: 'global',
+    label: 'General / compare',
+    shortLabel: 'Compare',
+    authority: 'Use your official election authority',
+    languageHint: 'Plain language comparison'
+  }
 ];
 
 export const jurisdictionIds = jurisdictions.map((jurisdiction) => jurisdiction.id);
@@ -28,7 +64,8 @@ export const sources = [
     title: 'Election Commission of India - How to Register',
     url: 'https://www.eci.gov.in/faq/en/how-to-register/',
     jurisdiction: 'India',
-    notes: 'Online registration guidance for eligible Indian citizens; Form 6 is the standard form for new general voters.'
+    notes:
+      'Online registration guidance for eligible Indian citizens; Form 6 is the standard form for new general voters.'
   },
   {
     id: 'eci-forms',
@@ -42,14 +79,16 @@ export const sources = [
     title: 'Election Commission of India - How to Vote',
     url: 'https://www.eci.gov.in/faq/en/how-to-vote/',
     jurisdiction: 'India',
-    notes: 'Explains voter-list status, polling booth, candidates, dates, timings, identity documents, and EVM information.'
+    notes:
+      'Explains voter-list status, polling booth, candidates, dates, timings, identity documents, and EVM information.'
   },
   {
     id: 'eci-mcc',
     title: 'Election Commission of India - Model Code of Conduct',
     url: 'https://www.eci.gov.in/mcc/',
     jurisdiction: 'India',
-    notes: 'MCC guidance for parties and candidates, including peaceful polling, no bribery or intimidation, and restricted campaigning near polling stations.'
+    notes:
+      'MCC guidance for parties and candidates, including peaceful polling, no bribery or intimidation, and restricted campaigning near polling stations.'
   },
   {
     id: 'eci-nomination',
@@ -70,7 +109,8 @@ export const sources = [
     title: 'Election Commission of India - cVIGIL Citizen App',
     url: 'https://www.eci.gov.in/cvigil-app',
     jurisdiction: 'India',
-    notes: 'Citizen reporting channel for Model Code of Conduct violations with location, time, photo, or video evidence.'
+    notes:
+      'Citizen reporting channel for Model Code of Conduct violations with location, time, photo, or video evidence.'
   },
   {
     id: 'vote-gov-register',
@@ -91,21 +131,24 @@ export const sources = [
     title: 'NASS - Can I Vote',
     url: 'https://www.nass.org/can-I-vote',
     jurisdiction: 'United States',
-    notes: 'Nonpartisan portal from state election officials for registration, status, polling place, ID, absentee, and early voting resources.'
+    notes:
+      'Nonpartisan portal from state election officials for registration, status, polling place, ID, absentee, and early voting resources.'
   },
   {
     id: 'tse-elections',
     title: 'TSE Brazil - Elections',
     url: 'https://international.tse.jus.br/en/elections',
     jurisdiction: 'Brazil',
-    notes: 'TSE English portal covering the election process, voter registration, candidate registration, electronic voting machine, accessibility, statistics, and reports.'
+    notes:
+      'TSE English portal covering the election process, voter registration, candidate registration, electronic voting machine, accessibility, statistics, and reports.'
   },
   {
     id: 'tse-process',
     title: 'TSE Brazil - Election Process in Brazil',
     url: 'https://international.tse.jus.br/en/elections/election-process-in-brazil',
     jurisdiction: 'Brazil',
-    notes: 'Describes Brazil election stages beyond voting and counting, including voter registration, candidacy, financial reporting, logistics, and post-election activities.'
+    notes:
+      'Describes Brazil election stages beyond voting and counting, including voter registration, candidacy, financial reporting, logistics, and post-election activities.'
   },
   {
     id: 'tse-calendar',
@@ -126,7 +169,8 @@ export const sources = [
     title: 'TSE Brazil - Electronic Voting Machine',
     url: 'https://international.tse.jus.br/en/elections/electronic-voting-machine-evm',
     jurisdiction: 'Brazil',
-    notes: 'Official electronic ballot box information, including history, security, tests, paper ballot, auditability, and transparency materials.'
+    notes:
+      'Official electronic ballot box information, including history, security, tests, paper ballot, auditability, and transparency materials.'
   },
   {
     id: 'kpu-home',
@@ -140,21 +184,24 @@ export const sources = [
     title: 'KPU Indonesia - Info Pemilu',
     url: 'https://infopemilu.kpu.go.id/',
     jurisdiction: 'Indonesia',
-    notes: 'KPU public election information portal with election stages, candidates, polling/counting publications, and result recapitulation information.'
+    notes:
+      'KPU public election information portal with election stages, candidates, polling/counting publications, and result recapitulation information.'
   },
   {
     id: 'kpu-schedule',
     title: 'KPU Indonesia - Tahapan dan Jadwal Pemilu',
     url: 'https://infopemilu.kpu.go.id/Pemilu/Peserta_pemilu',
     jurisdiction: 'Indonesia',
-    notes: 'Official schedule page for the 2024 general election stages, including voter data updates, candidate nomination, campaign, quiet period, voting, counting, and recapitulation.'
+    notes:
+      'Official schedule page for the 2024 general election stages, including voter data updates, candidate nomination, campaign, quiet period, voting, counting, and recapitulation.'
   },
   {
     id: 'kpu-pilkada',
     title: 'KPU Indonesia - Tahapan dan Jadwal Pemilihan',
     url: 'https://infopemilu.kpu.go.id/Pemilihan/Pilkada',
     jurisdiction: 'Indonesia',
-    notes: 'Official local election stages and schedule reference for planning, voter-list updates, candidate registration, campaign, voting, and recapitulation.'
+    notes:
+      'Official local election stages and schedule reference for planning, voter-list updates, candidate registration, campaign, voting, and recapitulation.'
   },
   {
     id: 'ine-home',
@@ -196,21 +243,24 @@ export const sources = [
     title: 'INE Mexico - Resultados Electorales',
     url: 'https://www.ine.mx/voto-y-elecciones/resultados-electorales/',
     jurisdiction: 'Mexico',
-    notes: 'Official election statistics and results resources, including public, verifiable information by polling place, section, district, municipality, and entity.'
+    notes:
+      'Official election statistics and results resources, including public, verifiable information by polling place, section, district, municipality, and entity.'
   },
   {
     id: 'google-civic-info',
     title: 'Google Civic Information API',
     url: 'https://developers.google.com/civic-information/',
     jurisdiction: 'United States',
-    notes: 'Google service for supported US election data, polling places, early vote locations, candidates, and election officials when coverage exists.'
+    notes:
+      'Google service for supported US election data, polling places, early vote locations, candidates, and election officials when coverage exists.'
   },
   {
     id: 'google-gemini',
     title: 'Gemini API - Google AI for Developers',
     url: 'https://ai.google.dev/gemini-api/docs',
     jurisdiction: 'Global',
-    notes: 'Optional server-side natural-language enhancement. The project keeps prompts grounded in local research cards.'
+    notes:
+      'Optional server-side natural-language enhancement. The project keeps prompts grounded in local research cards.'
   },
   {
     id: 'google-calendar',
@@ -224,7 +274,8 @@ export const sources = [
     title: 'Google Sheets API - spreadsheets.values.get',
     url: 'https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/get',
     jurisdiction: 'Global',
-    notes: 'Optional service for loading externally maintained research rows or translation tables from a configured public/private spreadsheet.'
+    notes:
+      'Optional service for loading externally maintained research rows or translation tables from a configured public/private spreadsheet.'
   },
   {
     id: 'google-drive',
@@ -238,14 +289,16 @@ export const sources = [
     title: 'Google tag API reference',
     url: 'https://developers.google.com/tag-platform/gtagjs/reference',
     jurisdiction: 'Global',
-    notes: 'Optional privacy-conscious telemetry integration for page views, API latency, and Core Web Vitals events when a measurement ID is configured.'
+    notes:
+      'Optional privacy-conscious telemetry integration for page views, API latency, and Core Web Vitals events when a measurement ID is configured.'
   },
   {
     id: 'google-maps',
     title: 'Google Maps JavaScript API and Places',
     url: 'https://developers.google.com/maps/documentation/javascript/places-js',
     jurisdiction: 'Global',
-    notes: 'Optional browser-side map integration path for polling place visualization when a restricted public Maps key is configured.'
+    notes:
+      'Optional browser-side map integration path for polling place visualization when a restricted public Maps key is configured.'
   }
 ];
 
@@ -259,7 +312,12 @@ export const personas = [
   {
     id: 'candidate-agent',
     label: 'Candidate or campaign volunteer',
-    goals: ['Understand nomination', 'Track campaign-rule responsibilities', 'Know polling-day restrictions', 'Prepare for counting']
+    goals: [
+      'Understand nomination',
+      'Track campaign-rule responsibilities',
+      'Know polling-day restrictions',
+      'Prepare for counting'
+    ]
   },
   {
     id: 'teacher',
@@ -300,8 +358,25 @@ export const timelineStages = [
     title: '1. Eligibility and registration',
     shortTitle: 'Register',
     timing: 'Months before voting, and before the jurisdiction deadline',
-    summary: 'The first step is to confirm eligibility, register or update details, and verify that your name appears in the official voter list.',
-    keywords: ['register', 'registration', 'eligibility', 'form 6', 'voter list', 'electoral roll', 'status', 'epic', 'voter id', 'address change', 'deadline', 'credential', 'credencial', 'titulo eleitoral', 'daftar pemilih'],
+    summary:
+      'The first step is to confirm eligibility, register or update details, and verify that your name appears in the official voter list.',
+    keywords: [
+      'register',
+      'registration',
+      'eligibility',
+      'form 6',
+      'voter list',
+      'electoral roll',
+      'status',
+      'epic',
+      'voter id',
+      'address change',
+      'deadline',
+      'credential',
+      'credencial',
+      'titulo eleitoral',
+      'daftar pemilih'
+    ],
     steps: [
       'Check age, citizenship, residence, and any local eligibility rules.',
       'Submit the correct registration, update, transfer, or credential form through the official election authority channel.',
@@ -348,8 +423,22 @@ export const timelineStages = [
     title: '2. Election announcement and official schedule',
     shortTitle: 'Schedule',
     timing: 'When the election authority announces the poll program',
-    summary: 'The election authority publishes dates such as notification, nomination, campaign, quiet period, polling, counting, and final declaration. Exact dates differ by election.',
-    keywords: ['schedule', 'timeline', 'dates', 'notification', 'poll date', 'counting date', 'when', 'phase', 'calendar', 'calendario', 'jadwal', 'masa tenang'],
+    summary:
+      'The election authority publishes dates such as notification, nomination, campaign, quiet period, polling, counting, and final declaration. Exact dates differ by election.',
+    keywords: [
+      'schedule',
+      'timeline',
+      'dates',
+      'notification',
+      'poll date',
+      'counting date',
+      'when',
+      'phase',
+      'calendar',
+      'calendario',
+      'jadwal',
+      'masa tenang'
+    ],
     steps: [
       'Find the official election schedule for your constituency, state, municipality, or country.',
       'Note registration cutoffs, nomination deadlines, campaign windows, quiet or silence periods, poll hours, and counting dates.',
@@ -394,8 +483,22 @@ export const timelineStages = [
     title: '3. Candidate nomination and scrutiny',
     shortTitle: 'Nomination',
     timing: 'After notification and before campaign finalization',
-    summary: 'Candidates or parties file required papers, declarations, deposits, and disclosures. Election officials verify requirements and publish official candidate lists.',
-    keywords: ['candidate', 'nomination', 'affidavit', 'deposit', 'scrutiny', 'withdrawal', 'symbol', 'agent', 'candidacy', 'candidate registration', 'pencalonan', 'candidaturas'],
+    summary:
+      'Candidates or parties file required papers, declarations, deposits, and disclosures. Election officials verify requirements and publish official candidate lists.',
+    keywords: [
+      'candidate',
+      'nomination',
+      'affidavit',
+      'deposit',
+      'scrutiny',
+      'withdrawal',
+      'symbol',
+      'agent',
+      'candidacy',
+      'candidate registration',
+      'pencalonan',
+      'candidaturas'
+    ],
     steps: [
       'Candidate or party prepares nomination papers, declarations, disclosures, and any required deposit or support evidence.',
       'Election officials receive and scrutinize documents under election rules.',
@@ -438,8 +541,24 @@ export const timelineStages = [
     title: '4. Campaign period and conduct rules',
     shortTitle: 'Campaign',
     timing: 'From announcement through the campaign period, ending before voting according to local rules',
-    summary: 'Campaigning is allowed only within rules intended to keep the election fair, peaceful, transparent, and free from intimidation, bribery, misuse of public resources, or disinformation.',
-    keywords: ['campaign', 'mcc', 'model code', 'code of conduct', 'bribery', 'silence period', 'quiet period', 'rally', 'complaint', 'violation', 'cvigil', 'masa tenang', 'campanha', 'campana'],
+    summary:
+      'Campaigning is allowed only within rules intended to keep the election fair, peaceful, transparent, and free from intimidation, bribery, misuse of public resources, or disinformation.',
+    keywords: [
+      'campaign',
+      'mcc',
+      'model code',
+      'code of conduct',
+      'bribery',
+      'silence period',
+      'quiet period',
+      'rally',
+      'complaint',
+      'violation',
+      'cvigil',
+      'masa tenang',
+      'campanha',
+      'campana'
+    ],
     steps: [
       'Follow official campaign permissions, spending, reporting, and advertising rules.',
       'Avoid intimidation, bribery, hate speech, impersonation, and campaigning where restricted.',
@@ -483,8 +602,22 @@ export const timelineStages = [
     title: '5. Before voting day',
     shortTitle: 'Prepare',
     timing: 'One to two weeks before voting, then again the day before',
-    summary: 'Prepare by checking your name, polling place, documents, transportation, accessibility needs, ballot or candidate information, and official poll hours.',
-    keywords: ['polling booth', 'polling place', 'what to carry', 'id', 'document', 'accessibility', 'voter slip', 'prepare', 'before election', 'casilla', 'local de votacao', 'tps'],
+    summary:
+      'Prepare by checking your name, polling place, documents, transportation, accessibility needs, ballot or candidate information, and official poll hours.',
+    keywords: [
+      'polling booth',
+      'polling place',
+      'what to carry',
+      'id',
+      'document',
+      'accessibility',
+      'voter slip',
+      'prepare',
+      'before election',
+      'casilla',
+      'local de votacao',
+      'tps'
+    ],
     steps: [
       'Verify registration and polling location through official tools.',
       'Confirm accepted identity documents and poll hours.',
@@ -528,8 +661,24 @@ export const timelineStages = [
     title: '6. Voting day',
     shortTitle: 'Vote',
     timing: 'During official poll hours',
-    summary: 'At the polling place, officials verify eligibility, issue access to the ballot or voting device, protect secrecy, and guide voters through the process.',
-    keywords: ['vote', 'voting', 'poll day', 'evm', 'vvpat', 'ballot', 'queue', 'ink', 'polling station', 'secrecy', 'mistake', 'urna', 'tps', 'casilla'],
+    summary:
+      'At the polling place, officials verify eligibility, issue access to the ballot or voting device, protect secrecy, and guide voters through the process.',
+    keywords: [
+      'vote',
+      'voting',
+      'poll day',
+      'evm',
+      'vvpat',
+      'ballot',
+      'queue',
+      'ink',
+      'polling station',
+      'secrecy',
+      'mistake',
+      'urna',
+      'tps',
+      'casilla'
+    ],
     steps: [
       'Arrive during official poll hours and follow polling staff instructions.',
       'Show required identification or complete the local verification process.',
@@ -574,8 +723,22 @@ export const timelineStages = [
     title: '7. Counting, results, and post-election follow-up',
     shortTitle: 'Results',
     timing: 'After polls close, during official counting, canvassing, recapitulation, or certification windows',
-    summary: 'Votes are secured, counted, audited or recapitulated under official procedures, and results are declared by the election authority. Voters should distinguish preliminary data, projections, and final official results.',
-    keywords: ['counting', 'results', 'winner', 'declaration', 'evm counting', 'vvpat slips', 'strong room', 'recount', 'prep', 'recapitulation', 'rekapitulasi', 'resultado'],
+    summary:
+      'Votes are secured, counted, audited or recapitulated under official procedures, and results are declared by the election authority. Voters should distinguish preliminary data, projections, and final official results.',
+    keywords: [
+      'counting',
+      'results',
+      'winner',
+      'declaration',
+      'evm counting',
+      'vvpat slips',
+      'strong room',
+      'recount',
+      'prep',
+      'recapitulation',
+      'rekapitulasi',
+      'resultado'
+    ],
     steps: [
       'Use official result portals or election offices for declared results.',
       'Understand that media projections or preliminary systems may differ before final declaration.',
@@ -618,16 +781,59 @@ export const timelineStages = [
 
 /** @type {Array<{term: string, plain: string, relatedStage: string}>} */
 export const glossary = [
-  { term: 'Electoral roll / voter list', plain: 'The official list of people allowed to vote in a constituency, precinct, municipality, or polling area.', relatedStage: 'eligibility-registration' },
-  { term: 'Polling place / polling booth / casilla / TPS', plain: 'The official location where a voter casts a ballot or uses an approved voting device.', relatedStage: 'pre-poll-readiness' },
-  { term: 'Model Code of Conduct (MCC)', plain: 'India-specific election conduct guidance for parties and candidates during elections to support a level playing field.', relatedStage: 'campaign-mcc' },
-  { term: 'Quiet or silence period', plain: 'A pre-poll window when campaign activity is restricted. Exact timing depends on the jurisdiction.', relatedStage: 'campaign-mcc' },
-  { term: 'EVM / electronic ballot box', plain: 'An official electronic voting device. India and Brazil use different systems and rules; always follow the local election authority.', relatedStage: 'polling-day' },
-  { term: 'VVPAT', plain: 'Voter Verifiable Paper Audit Trail, used with Indian EVMs to increase transparency.', relatedStage: 'polling-day' },
-  { term: 'Nomination / candidate registration', plain: 'The official step where a candidate or party files required papers to contest an election.', relatedStage: 'nomination-candidates' },
-  { term: 'PREP', plain: 'Mexico preliminary results program. It is preliminary and should not be confused with final official results.', relatedStage: 'counting-results' },
-  { term: 'Recapitulation', plain: 'A staged aggregation and validation of results, used in jurisdictions such as Indonesia.', relatedStage: 'counting-results' },
-  { term: 'Absentee / vote by mail', plain: 'A method of voting by mailed or returned ballot. US rules vary by state and deadline.', relatedStage: 'pre-poll-readiness' }
+  {
+    term: 'Electoral roll / voter list',
+    plain: 'The official list of people allowed to vote in a constituency, precinct, municipality, or polling area.',
+    relatedStage: 'eligibility-registration'
+  },
+  {
+    term: 'Polling place / polling booth / casilla / TPS',
+    plain: 'The official location where a voter casts a ballot or uses an approved voting device.',
+    relatedStage: 'pre-poll-readiness'
+  },
+  {
+    term: 'Model Code of Conduct (MCC)',
+    plain:
+      'India-specific election conduct guidance for parties and candidates during elections to support a level playing field.',
+    relatedStage: 'campaign-mcc'
+  },
+  {
+    term: 'Quiet or silence period',
+    plain: 'A pre-poll window when campaign activity is restricted. Exact timing depends on the jurisdiction.',
+    relatedStage: 'campaign-mcc'
+  },
+  {
+    term: 'EVM / electronic ballot box',
+    plain:
+      'An official electronic voting device. India and Brazil use different systems and rules; always follow the local election authority.',
+    relatedStage: 'polling-day'
+  },
+  {
+    term: 'VVPAT',
+    plain: 'Voter Verifiable Paper Audit Trail, used with Indian EVMs to increase transparency.',
+    relatedStage: 'polling-day'
+  },
+  {
+    term: 'Nomination / candidate registration',
+    plain: 'The official step where a candidate or party files required papers to contest an election.',
+    relatedStage: 'nomination-candidates'
+  },
+  {
+    term: 'PREP',
+    plain:
+      'Mexico preliminary results program. It is preliminary and should not be confused with final official results.',
+    relatedStage: 'counting-results'
+  },
+  {
+    term: 'Recapitulation',
+    plain: 'A staged aggregation and validation of results, used in jurisdictions such as Indonesia.',
+    relatedStage: 'counting-results'
+  },
+  {
+    term: 'Absentee / vote by mail',
+    plain: 'A method of voting by mailed or returned ballot. US rules vary by state and deadline.',
+    relatedStage: 'pre-poll-readiness'
+  }
 ];
 
 export const quickPrompts = [

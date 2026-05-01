@@ -52,7 +52,8 @@ export function createGoogleOfficialClients(env = process.env) {
   if (env.GOOGLE_CIVIC_API_KEY) clients.civic = google.civicinfo({ version: 'v2', auth: env.GOOGLE_CIVIC_API_KEY });
   if (env.GOOGLE_SHEETS_API_KEY) clients.sheets = google.sheets({ version: 'v4', auth: env.GOOGLE_SHEETS_API_KEY });
   if (env.GOOGLE_DRIVE_API_KEY) clients.drive = google.drive({ version: 'v3', auth: env.GOOGLE_DRIVE_API_KEY });
-  if (env.GOOGLE_CALENDAR_API_KEY) clients.calendar = google.calendar({ version: 'v3', auth: env.GOOGLE_CALENDAR_API_KEY });
+  if (env.GOOGLE_CALENDAR_API_KEY)
+    clients.calendar = google.calendar({ version: 'v3', auth: env.GOOGLE_CALENDAR_API_KEY });
 
   if (env.PUBLIC_FIREBASE_API_KEY && env.PUBLIC_FIREBASE_PROJECT_ID && env.PUBLIC_FIREBASE_APP_ID) {
     clients.firebaseClient = initializeFirebaseClient({
@@ -66,7 +67,9 @@ export function createGoogleOfficialClients(env = process.env) {
   }
 
   if (env.FIREBASE_PROJECT_ID) {
-    clients.firebaseAdmin = getApps().length ? getApps()[0] : initializeFirebaseAdmin({ projectId: env.FIREBASE_PROJECT_ID });
+    clients.firebaseAdmin = getApps().length
+      ? getApps()[0]
+      : initializeFirebaseAdmin({ projectId: env.FIREBASE_PROJECT_ID });
     clients.firestoreAdmin = getAdminFirestore(clients.firebaseAdmin);
   }
 

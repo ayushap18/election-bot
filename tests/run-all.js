@@ -89,10 +89,22 @@ async function run() {
   assert.match(refusal.reply, /will not tell you which party or candidate/i);
   ok('assistant retrieval, jurisdictions, and guardrails');
 
-  assert.equal(validateAssistantInput({ message: 'Explain voting day', persona: 'first-time-voter', jurisdiction: 'india', electionDate: '2026-05-04' }).ok, true);
-  for (const jurisdiction of jurisdictions) assert.equal(validateAssistantInput({ message: 'Hello', jurisdiction: jurisdiction.id }).ok, true);
+  assert.equal(
+    validateAssistantInput({
+      message: 'Explain voting day',
+      persona: 'first-time-voter',
+      jurisdiction: 'india',
+      electionDate: '2026-05-04'
+    }).ok,
+    true
+  );
+  for (const jurisdiction of jurisdictions)
+    assert.equal(validateAssistantInput({ message: 'Hello', jurisdiction: jurisdiction.id }).ok, true);
   assert.equal(validateAssistantInput({ message: 'Hello', jurisdiction: 'mars' }).ok, false);
-  assert.equal(validateAssistantInput({ message: 'Hello', jurisdiction: 'india', electionDate: '04-05-2026' }).ok, false);
+  assert.equal(
+    validateAssistantInput({ message: 'Hello', jurisdiction: 'india', electionDate: '04-05-2026' }).ok,
+    false
+  );
   assert.equal(validateCivicInput({ address: '' }).ok, false);
   assert.equal(escapeHtml('<script>alert("x")</script>'), '&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;');
   ok('validation and escaping');
@@ -213,9 +225,11 @@ async function run() {
   console.log('All tests passed.');
 }
 
-run().then(() => {
-  process.exit(0);
-}).catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+run()
+  .then(() => {
+    process.exit(0);
+  })
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });

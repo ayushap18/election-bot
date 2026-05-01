@@ -18,7 +18,14 @@ import { validateAssistantInput, validateCivicInput } from './utils/validation.j
 import { appCache, cacheStats, getCache, setCache } from './utils/cache.js';
 import { getMetricsSnapshot, logger, measure, observeApi, publicRuntimeConfig } from './utils/observability.js';
 import { googleServiceFlags, publicGoogleServiceStatus } from './services/googleRegistry.js';
-import { BIGQUERY_EVENT_SCHEMA, exportMetricsToBigQuery, getCloudFunctionsSpec, getFirebaseClientConfig, googleCloudReadiness, persistGoogleAuditSnapshot } from './services/googleCloud.js';
+import {
+  BIGQUERY_EVENT_SCHEMA,
+  exportMetricsToBigQuery,
+  getCloudFunctionsSpec,
+  getFirebaseClientConfig,
+  googleCloudReadiness,
+  persistGoogleAuditSnapshot
+} from './services/googleCloud.js';
 import { getGoogleSdkRuntimeStatus } from './services/googleSdk.js';
 import { runFinalMultiAgentAudit } from './agents/reviewAgents.js';
 import { APP_VERSION } from './version.js';
@@ -237,12 +244,25 @@ export function createServer({ rateLimiter = createRateLimiter() } = {}) {
       }
 
       if (method === 'GET' && pathname === '/api/google/bigquery/schema') {
-        return sendCacheableJson(req, res, { schema: BIGQUERY_EVENT_SCHEMA, privacy: 'Aggregate metrics only; raw questions, addresses, and political preferences are excluded.' }, 3600);
+        return sendCacheableJson(
+          req,
+          res,
+          {
+            schema: BIGQUERY_EVENT_SCHEMA,
+            privacy: 'Aggregate metrics only; raw questions, addresses, and political preferences are excluded.'
+          },
+          3600
+        );
       }
 
       if (method === 'POST' && pathname === '/api/google/bigquery/export') {
         const body = await readBody(req);
-        const wantsLiveExport = Boolean(process.env.GOOGLE_CLOUD_PROJECT && process.env.BIGQUERY_DATASET && process.env.BIGQUERY_TABLE && process.env.GOOGLE_CLOUD_ACCESS_TOKEN);
+        const wantsLiveExport = Boolean(
+          process.env.GOOGLE_CLOUD_PROJECT &&
+          process.env.BIGQUERY_DATASET &&
+          process.env.BIGQUERY_TABLE &&
+          process.env.GOOGLE_CLOUD_ACCESS_TOKEN
+        );
         if (wantsLiveExport && !adminExportAllowed(req)) {
           return sendJson(res, 403, { error: 'Admin export token is required for live BigQuery export.' });
         }
@@ -260,9 +280,14 @@ export function createServer({ rateLimiter = createRateLimiter() } = {}) {
       }
 
       if (method === 'POST' && pathname === '/api/google/firestore-audit') {
-        if (!adminExportAllowed(req)) return sendJson(res, 403, { error: 'Admin token is required for Firestore audit writes.' });
+        if (!adminExportAllowed(req))
+          return sendJson(res, 403, { error: 'Admin token is required for Firestore audit writes.' });
         const body = await readBody(req);
-        return sendJson(res, 200, await persistGoogleAuditSnapshot({ kind: 'final-audit', summary: body.summary || 'manual audit snapshot' }));
+        return sendJson(
+          res,
+          200,
+          await persistGoogleAuditSnapshot({ kind: 'final-audit', summary: body.summary || 'manual audit snapshot' })
+        );
       }
 
       if (method === 'GET' && pathname === '/api/audit/final') {
@@ -279,7 +304,7 @@ export function createServer({ rateLimiter = createRateLimiter() } = {}) {
       if (method === 'POST' && pathname === '/api/assistant') {
         const body = await readBody(req);
         const validation = validateAssistantInput(body);
-        if (!validation.ok) return sendJson(res, validation.status, { error: validation.error });
+        if (validation.ok === false) return sendJson(res, validation.status, { error: validation.error });
         const { value: answer, durationMs } = await measure(() => answerElectionQuestion(validation.data));
         logger.info('assistant_call', {
           durationMs,
@@ -302,14 +327,19 @@ export function createServer({ rateLimiter = createRateLimiter() } = {}) {
       if (method === 'POST' && pathname === '/api/civic/voter-info') {
         const body = await readBody(req);
         const validation = validateCivicInput(body);
-        if (!validation.ok) return sendJson(res, validation.status, { error: validation.error });
+        if (validation.ok === false) return sendJson(res, validation.status, { error: validation.error });
         const result = await fetchVoterInfo(validation.data);
         return sendJson(res, result.error ? 502 : 200, result);
       }
 
       if (method === 'GET' && pathname === '/api/calendar-links') {
         const electionDate = searchParams.get('electionDate') || '';
-        return sendJson(res, 200, { calendarLinks: buildDefaultCalendarLinks(electionDate) }, { 'cache-control': 'public, max-age=3600' });
+        return sendJson(
+          res,
+          200,
+          { calendarLinks: buildDefaultCalendarLinks(electionDate) },
+          { 'cache-control': 'public, max-age=3600' }
+        );
       }
 
       if (method === 'GET' && (pathname === '/api/research-sheet' || pathname === '/api/google/sheets')) {
@@ -343,7 +373,8 @@ export function createServer({ rateLimiter = createRateLimiter() } = {}) {
       });
       return sendJson(res, status, { error: status === 500 ? 'Unexpected server error.' : error.message });
     } finally {
-      if (pathname.startsWith('/api/')) observeApi(`${method} ${pathname}`, res.statusCode || 200, Date.now() - started);
+      if (pathname.startsWith('/api/'))
+        observeApi(`${method} ${pathname}`, res.statusCode || 200, Date.now() - started);
     }
   });
 }

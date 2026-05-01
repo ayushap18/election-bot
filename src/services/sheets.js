@@ -15,7 +15,8 @@ export async function fetchSheetValues(options = {}) {
     return {
       demo: true,
       rows: [],
-      message: 'Set GOOGLE_SHEETS_ID and GOOGLE_SHEETS_API_KEY to load curated research, jurisdiction, or translation rows from Google Sheets.'
+      message:
+        'Set GOOGLE_SHEETS_ID and GOOGLE_SHEETS_API_KEY to load curated research, jurisdiction, or translation rows from Google Sheets.'
     };
   }
 

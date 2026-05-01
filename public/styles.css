@@ -28,7 +28,12 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
   font-size: var(--font-size);
   line-height: 1.6;
 }
@@ -440,7 +445,7 @@ body.high-contrast .timeline-number {
 }
 
 .answer-output:empty::before {
-  content: "Your guidance will appear here.";
+  content: 'Your guidance will appear here.';
   color: var(--muted);
 }
 

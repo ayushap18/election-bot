@@ -52,7 +52,11 @@ function create(tag, options = {}, children = []) {
     else if (key === 'htmlFor') node.htmlFor = String(value);
     else if (key === 'dataset') Object.assign(node.dataset, value);
     else if (key === 'hidden') node.hidden = Boolean(value);
-    else if (key.startsWith('aria')) node.setAttribute(key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`), String(value));
+    else if (key.startsWith('aria'))
+      node.setAttribute(
+        key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`),
+        String(value)
+      );
     else node.setAttribute(key, String(value));
   }
   for (const child of children) node.append(child);
@@ -85,7 +89,10 @@ function initAnalytics(measurementId) {
     allow_ad_personalization_signals: false,
     send_page_view: true
   });
-  const script = create('script', { async: 'true', src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}` });
+  const script = create('script', {
+    async: 'true',
+    src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`
+  });
   document.head.append(script);
   state.analyticsReady = true;
 }
@@ -160,7 +167,9 @@ function renderSelectors(data) {
   }
   elements.jurisdiction.replaceChildren();
   for (const jurisdiction of data.jurisdictions || []) {
-    elements.jurisdiction.append(create('option', { value: jurisdiction.id, text: `${jurisdiction.label} - ${jurisdiction.authority}` }));
+    elements.jurisdiction.append(
+      create('option', { value: jurisdiction.id, text: `${jurisdiction.label} - ${jurisdiction.authority}` })
+    );
   }
   elements.persona.value = saved.persona || 'first-time-voter';
   elements.jurisdiction.value = saved.jurisdiction || 'india';
@@ -180,7 +189,8 @@ function renderTimeline(stages) {
     body.append(create('p', { className: 'card-meta', text: stage.timing }));
     body.append(create('p', { text: stage.summary }));
     const sourceTags = create('div', { className: 'tag-list', ariaLabel: `Sources for ${stage.title}` });
-    for (const id of getStageSourceIds(stage).slice(0, 8)) sourceTags.append(create('span', { className: 'tag', text: id }));
+    for (const id of getStageSourceIds(stage).slice(0, 8))
+      sourceTags.append(create('span', { className: 'tag', text: id }));
     body.append(sourceTags);
     details.append(summary, body);
     elements.timelineCards.append(details);
@@ -195,7 +205,12 @@ function renderSources(sources, date) {
     card.append(create('p', { className: 'tag source-jurisdiction', text: source.jurisdiction }));
     card.append(create('h3', { text: source.title }));
     card.append(create('p', { className: 'source-notes', text: source.notes }));
-    const link = create('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer', text: translate('openSource') });
+    const link = create('a', {
+      href: source.url,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      text: translate('openSource')
+    });
     card.append(link);
     elements.sourceCards.append(card);
   }
@@ -252,7 +267,14 @@ function renderCalendarLinks(links = []) {
   const list = create('ul');
   for (const link of links) {
     const item = create('li');
-    item.append(create('a', { href: link.url, target: '_blank', rel: 'noopener noreferrer', text: `${translate('addCalendar')}: ${link.label}` }));
+    item.append(
+      create('a', {
+        href: link.url,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        text: `${translate('addCalendar')}: ${link.label}`
+      })
+    );
     list.append(item);
   }
   elements.calendarLinks.append(list);
@@ -263,13 +285,20 @@ function renderGoogleServices(config = {}) {
   const registry = config.googleServiceRegistry?.services || [];
   elements.googleServiceCards.replaceChildren();
   if (!registry.length) {
-    elements.googleServiceCards.append(create('p', { className: 'help-text', text: 'Google service status is available from /api/google/status.' }));
+    elements.googleServiceCards.append(
+      create('p', { className: 'help-text', text: 'Google service status is available from /api/google/status.' })
+    );
     return;
   }
   for (const service of registry) {
     const card = create('article', { className: 'service-card' });
     card.append(create('h3', { text: service.name }));
-    card.append(create('p', { className: 'card-meta', text: `${service.category} | ${service.configured ? 'configured' : 'demo-ready'} | ${service.productionReady ? 'production path' : 'upgrade path'}` }));
+    card.append(
+      create('p', {
+        className: 'card-meta',
+        text: `${service.category} | ${service.configured ? 'configured' : 'demo-ready'} | ${service.productionReady ? 'production path' : 'upgrade path'}`
+      })
+    );
     card.append(create('p', { text: service.privacyNote }));
     if (service.endpoint) card.append(create('code', { text: service.endpoint }));
     elements.googleServiceCards.append(card);
@@ -288,7 +317,10 @@ function paragraphList(title, items) {
 
 function renderAnswer(data) {
   elements.answer.replaceChildren();
-  const meta = create('p', { className: 'card-meta', text: `${data.jurisdictionLabel || data.jurisdiction} | ${data.mode} | ${data.confidence}` });
+  const meta = create('p', {
+    className: 'card-meta',
+    text: `${data.jurisdictionLabel || data.jurisdiction} | ${data.mode} | ${data.confidence}`
+  });
   const reply = create('p', { className: 'answer-text', text: data.reply });
   elements.answer.append(meta, reply);
 
@@ -318,7 +350,9 @@ function renderAnswer(data) {
       const item = create('li');
       item.append(create('strong', { text: source.title }), create('br'));
       item.append(create('span', { text: source.notes }), create('br'));
-      item.append(create('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer', text: translate('openSource') }));
+      item.append(
+        create('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer', text: translate('openSource') })
+      );
       sourceList.append(item);
     }
     elements.answer.append(create('h4', { text: translate('sourcesUsed') }), sourceList);
@@ -381,7 +415,9 @@ function applyTranslations() {
   for (const node of document.querySelectorAll('[data-i18n-placeholder]')) {
     node.setAttribute('placeholder', translate(node.getAttribute('data-i18n-placeholder')));
   }
-  elements.themeToggle.textContent = elements.body.classList.contains('dark-mode') ? translate('lightMode') : translate('darkMode');
+  elements.themeToggle.textContent = elements.body.classList.contains('dark-mode')
+    ? translate('lightMode')
+    : translate('darkMode');
   setStatus(translate('ready'));
 }
 
@@ -424,11 +460,14 @@ function setupInstallPrompt() {
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/service-worker.js').then(() => {
-      trackEvent('service_worker_registered');
-    }).catch(() => {
-      trackEvent('service_worker_failed');
-    });
+    navigator.serviceWorker
+      .register('/service-worker.js')
+      .then(() => {
+        trackEvent('service_worker_registered');
+      })
+      .catch(() => {
+        trackEvent('service_worker_failed');
+      });
   });
 }
 
@@ -481,7 +520,9 @@ function setupEvents() {
   elements.expandAll.addEventListener('click', () => {
     const details = [...document.querySelectorAll('#timelineCards details')];
     const shouldOpen = details.some((detail) => !detail.open);
-    details.forEach((detail) => { detail.open = shouldOpen; });
+    details.forEach((detail) => {
+      detail.open = shouldOpen;
+    });
     elements.expandAll.textContent = shouldOpen ? translate('collapseAll') : translate('expandAll');
   });
   elements.resetChecklist.addEventListener('click', () => {
@@ -492,7 +533,9 @@ function setupEvents() {
     elements.body.classList.toggle('dark-mode');
     localStorage.setItem('ballotguide-dark', String(elements.body.classList.contains('dark-mode')));
     elements.themeToggle.setAttribute('aria-pressed', String(elements.body.classList.contains('dark-mode')));
-    elements.themeToggle.textContent = elements.body.classList.contains('dark-mode') ? translate('lightMode') : translate('darkMode');
+    elements.themeToggle.textContent = elements.body.classList.contains('dark-mode')
+      ? translate('lightMode')
+      : translate('darkMode');
   });
   elements.contrastToggle.addEventListener('click', () => {
     elements.body.classList.toggle('high-contrast');

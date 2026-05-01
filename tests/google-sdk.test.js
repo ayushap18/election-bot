@@ -9,12 +9,26 @@ import { exportMetricsToBigQuery } from '../src/services/googleCloud.js';
 
 async function run() {
   const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-  for (const dep of ['@google/generative-ai', 'googleapis', 'firebase', 'firebase-admin', '@google-cloud/bigquery', '@google-cloud/logging', '@google-cloud/functions-framework']) {
+  for (const dep of [
+    '@google/generative-ai',
+    'googleapis',
+    'firebase',
+    'firebase-admin',
+    '@google-cloud/bigquery',
+    '@google-cloud/logging',
+    '@google-cloud/functions-framework'
+  ]) {
     assert.ok(packageJson.dependencies[dep], `missing Google dependency ${dep}`);
   }
 
   const sdkSource = readFileSync(new URL('../src/services/googleSdk.js', import.meta.url), 'utf8');
-  for (const needle of ['@google/generative-ai', 'googleapis', 'firebase-admin/app', '@google-cloud/bigquery', '@google-cloud/logging']) {
+  for (const needle of [
+    '@google/generative-ai',
+    'googleapis',
+    'firebase-admin/app',
+    '@google-cloud/bigquery',
+    '@google-cloud/logging'
+  ]) {
     assert.ok(sdkSource.includes(needle), `SDK source must reference ${needle}`);
   }
 

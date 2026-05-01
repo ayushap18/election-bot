@@ -22,7 +22,10 @@ fetch('/api/openapi')
       const body = create('div', { className: 'timeline-body' });
       for (const [method, operation] of Object.entries(methods)) {
         body.append(create('h2', { text: `${method.toUpperCase()} - ${operation.summary || ''}` }));
-        if (operation.responses) body.append(create('p', { className: 'card-meta', text: `Responses: ${Object.keys(operation.responses).join(', ')}` }));
+        if (operation.responses)
+          body.append(
+            create('p', { className: 'card-meta', text: `Responses: ${Object.keys(operation.responses).join(', ')}` })
+          );
       }
       card.append(body);
       root.append(card);

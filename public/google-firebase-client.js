@@ -3,14 +3,20 @@
 // Google Firebase usage in the submitted app shell.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
 import { getAnalytics, isSupported, logEvent } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-analytics.js';
-import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js';
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js';
 
 let app;
 let analytics;
 let db;
 
 export async function initializeGoogleFirebase(config) {
-  if (!config || !config.apiKey || !config.projectId || !config.appId) return { enabled: false, reason: 'Firebase client config not provided.' };
+  if (!config || !config.apiKey || !config.projectId || !config.appId)
+    return { enabled: false, reason: 'Firebase client config not provided.' };
   app = initializeApp(config);
   db = getFirestore(app);
   if (await isSupported()) analytics = getAnalytics(app);

@@ -10,7 +10,10 @@ export function loadEnvFile(filePath = resolve(process.cwd(), '.env')) {
     const index = trimmed.indexOf('=');
     if (index === -1) continue;
     const key = trimmed.slice(0, index).trim();
-    const value = trimmed.slice(index + 1).trim().replace(/^['"]|['"]$/g, '');
+    const value = trimmed
+      .slice(index + 1)
+      .trim()
+      .replace(/^['"]|['"]$/g, '');
     if (key && process.env[key] === undefined) process.env[key] = value;
   }
 }

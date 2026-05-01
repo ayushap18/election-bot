@@ -1,11 +1,26 @@
 [
-  {"name":"event_timestamp","type":"TIMESTAMP","mode":"REQUIRED","description":"Server timestamp for aggregate product event."},
-  {"name":"event_name","type":"STRING","mode":"REQUIRED","description":"Low-cardinality event name."},
-  {"name":"jurisdiction","type":"STRING","mode":"NULLABLE","description":"Selected jurisdiction ID, never a street address."},
-  {"name":"persona","type":"STRING","mode":"NULLABLE","description":"Selected learning persona."},
-  {"name":"mode","type":"STRING","mode":"NULLABLE","description":"local, gemini, demo, or error."},
-  {"name":"duration_ms","type":"INTEGER","mode":"NULLABLE","description":"API duration in milliseconds."},
-  {"name":"status_code","type":"INTEGER","mode":"NULLABLE","description":"HTTP status code."},
-  {"name":"cache_hit","type":"BOOLEAN","mode":"NULLABLE","description":"Whether the response came from cache."},
-  {"name":"app_version","type":"STRING","mode":"NULLABLE","description":"Application version string."}
+  {
+    "name": "event_timestamp",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED",
+    "description": "Server timestamp for aggregate product event."
+  },
+  { "name": "event_name", "type": "STRING", "mode": "REQUIRED", "description": "Low-cardinality event name." },
+  {
+    "name": "jurisdiction",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Selected jurisdiction ID, never a street address."
+  },
+  { "name": "persona", "type": "STRING", "mode": "NULLABLE", "description": "Selected learning persona." },
+  { "name": "mode", "type": "STRING", "mode": "NULLABLE", "description": "local, gemini, demo, or error." },
+  { "name": "duration_ms", "type": "INTEGER", "mode": "NULLABLE", "description": "API duration in milliseconds." },
+  { "name": "status_code", "type": "INTEGER", "mode": "NULLABLE", "description": "HTTP status code." },
+  {
+    "name": "cache_hit",
+    "type": "BOOLEAN",
+    "mode": "NULLABLE",
+    "description": "Whether the response came from cache."
+  },
+  { "name": "app_version", "type": "STRING", "mode": "NULLABLE", "description": "Application version string." }
 ]

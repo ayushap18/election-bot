@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { escapeHtml, validateAssistantInput, validateCivicInput } from '../src/utils/validation.js';
 
 test('validateAssistantInput accepts a normal request', () => {
-  const result = validateAssistantInput({ message: 'Explain voting day', persona: 'first-time-voter', jurisdiction: 'india', electionDate: '2026-05-04' });
+  const result = validateAssistantInput({
+    message: 'Explain voting day',
+    persona: 'first-time-voter',
+    jurisdiction: 'india',
+    electionDate: '2026-05-04'
+  });
   assert.equal(result.ok, true);
   assert.equal(result.data.jurisdiction, 'india');
 });
