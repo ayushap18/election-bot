@@ -1,0 +1,53 @@
+{
+  "name": "election-process-assistant",
+  "version": "1.3.0",
+  "description": "Accessible nonpartisan election process assistant with first-class executable Google Services usage through official Google SDKs, Firebase, Gemini, Civic, Sheets, Drive, BigQuery, Cloud Logging, Cloud Functions, and Cloud Run.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "NODE_ENV=development node src/server.js",
+    "test": "node tests/quick.js",
+    "test:node": "node --test --test-force-exit tests/*.test.js",
+    "test:full": "node tests/run-all.js",
+    "test:load": "node tests/load.js",
+    "test:google": "node tests/google-sdk.test.js",
+    "smoke": "node scripts/smoke.js",
+    "lint": "node --check src/server.js && node --check src/core/assistant.js && node --check src/utils/validation.js && node --check src/utils/security.js && node --check src/utils/cache.js && node --check src/utils/observability.js && node --check src/services/googleSdk.js && node --check src/services/googleSheets.js && node --check src/services/googleDrive.js && node --check src/services/googleRegistry.js && node --check src/services/googleCloud.js && node --check src/agents/reviewAgents.js && node --check public/app.js && node --check public/i18n.js && node --check public/google-services.js && node --check public/service-worker.js && node --check scripts/multi-agent-audit.js && node --check functions/index.js",
+    "audit:final": "node scripts/multi-agent-audit.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "googleapis": "^144.0.0",
+    "firebase": "^11.0.0",
+    "firebase-admin": "^13.0.0",
+    "@google-cloud/bigquery": "^7.9.0",
+    "@google-cloud/logging": "^11.2.0",
+    "@google-cloud/functions-framework": "^3.4.0"
+  },
+  "keywords": [
+    "elections",
+    "civic-tech",
+    "accessibility",
+    "pwa",
+    "google-gemini",
+    "google-civic-information-api",
+    "google-sheets",
+    "google-drive",
+    "firebase",
+    "bigquery",
+    "cloud-functions",
+    "cloud-run",
+    "multi-agent-audit",
+    "google-cloud",
+    "@google/generative-ai",
+    "googleapis",
+    "firebase-admin",
+    "@google-cloud/bigquery",
+    "@google-cloud/logging",
+    "official-google-sdk"
+  ],
+  "author": "Challenge submission",
+  "license": "MIT",
+  "engines": { "node": ">=20.0.0" }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "BallotGuide - Election Process Assistant",
+  "short_name": "BallotGuide",
+  "description": "Accessible, nonpartisan assistant for understanding election processes, timelines, and voting steps.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f7fb",
+  "theme_color": "#23395d",
+  "categories": ["education", "government", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ask the assistant",
+      "url": "/#assistant",
+      "description": "Ask a question about election steps"
+    },
+    {
+      "name": "Election timeline",
+      "url": "/#timeline",
+      "description": "Open the step-by-step election timeline"
+    }
+  ]
+}

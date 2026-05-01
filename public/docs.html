@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BallotGuide API docs</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="section-card">
+    <p class="eyebrow">API-first design</p>
+    <h1>BallotGuide API documentation</h1>
+    <p>This project ships an OpenAPI 3.0 specification for every public endpoint, including rate-limited assistant, knowledge, metrics, Google Civic, Google Sheets, Google Drive, Calendar, Firebase, BigQuery, Cloud Functions, Cloud readiness, and final multi-agent audit endpoints.</p>
+    <p><a class="primary-link" href="/openapi.yaml">Open OpenAPI YAML</a></p>
+    <section class="mini-section">
+      <h2>Core endpoints</h2>
+      <ul>
+        <li><code>GET /api/knowledge</code> - cacheable public election-process knowledge.</li>
+        <li><code>POST /api/assistant</code> - grounded nonpartisan election-process answers.</li>
+        <li><code>GET /api/config</code> - safe public feature flags.</li>
+        <li><code>GET /api/metrics</code> - aggregate metrics without user content.</li>
+        <li><code>GET /api/google/sheets</code> and <code>GET /api/google/drive-research</code> - optional Google Workspace integrations.</li>
+        <li><code>GET /api/google/status</code> - complete Google service registry.</li>
+        <li><code>GET /api/google/bigquery/schema</code> and <code>POST /api/google/bigquery/export</code> - privacy-preserving BigQuery metrics path.</li>
+        <li><code>GET /api/google/firebase-config</code> and <code>GET /api/google/cloud-functions</code> - Firebase and Cloud Functions deployment metadata.</li>
+        <li><code>GET /api/audit/final</code> - deterministic multi-agent final readiness audit.</li>
+      </ul>
+    </section>
+    <section class="mini-section" aria-labelledby="dynamicDocsHeading">
+      <h2 id="dynamicDocsHeading">OpenAPI endpoint explorer</h2>
+      <div id="apiDocs" role="list" aria-live="polite">Loading endpoint documentation...</div>
+    </section>
+    <p><a href="/">Return to BallotGuide</a></p>
+    <script src="/docs.js" defer></script>
+  </main>
+</body>
+</html>

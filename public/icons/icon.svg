@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BallotGuide icon">
+  <rect width="512" height="512" rx="96" fill="#23395d"/>
+  <path d="M134 156h244a32 32 0 0 1 32 32v212H102V188a32 32 0 0 1 32-32Z" fill="#ffffff"/>
+  <path d="M150 104h212a28 28 0 0 1 28 28v64H122v-64a28 28 0 0 1 28-28Z" fill="#d9e1ee"/>
+  <path d="m190 255 42 42 91-104" fill="none" stroke="#2c5f7e" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 400h320" stroke="#7a4d00" stroke-width="26" stroke-linecap="round"/>
+</svg>
