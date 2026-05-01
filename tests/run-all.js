@@ -25,7 +25,9 @@ function listen(server) {
 }
 
 function close(server) {
-  return new Promise((resolve) => server.close(resolve));
+  return new Promise((resolve) => {
+    server.close(resolve);
+  });
 }
 
 const noLimit = () => ({ ok: true, remaining: 99 });

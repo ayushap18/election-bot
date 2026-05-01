@@ -1,10 +1,12 @@
 // @ts-check
 
+import { APP_VERSION } from '../version.js';
+
 export const openApiSpec = {
   openapi: '3.0.3',
   info: {
     title: 'BallotGuide API',
-    version: '1.2.0',
+    version: APP_VERSION,
     description: 'Accessible, nonpartisan election-process education API with PWA support, multi-agent final audit, and optional Google Gemini, Civic, Calendar, Sheets, Drive, Analytics, Maps, Firebase, BigQuery, Cloud Functions, and Cloud Run integrations.'
   },
   servers: [{ url: 'http://localhost:3000', description: 'Local development' }],

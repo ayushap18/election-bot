@@ -1,5 +1,7 @@
 // @ts-check
 
+import { APP_VERSION } from '../version.js';
+
 const startedAt = Date.now();
 const metrics = {
   requests: 0,
@@ -91,7 +93,7 @@ export function publicRuntimeConfig() {
   const gaId = process.env.PUBLIC_GA_MEASUREMENT_ID || process.env.GOOGLE_ANALYTICS_ID || process.env.GA_MEASUREMENT_ID || '';
   const validGaId = /^G-[A-Z0-9]+$/i.test(gaId) ? gaId : '';
   return {
-    appVersion: '1.2.1-google-sdk-fixed',
+    appVersion: APP_VERSION,
     analyticsMeasurementId: validGaId,
     privacy: { analyticsStoresQuestions: false, analyticsAnonymized: true },
     analytics: { enabled: Boolean(validGaId), measurementId: validGaId },

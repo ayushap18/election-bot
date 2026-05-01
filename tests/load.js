@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
 import { createServer } from '../src/server.js';
 
+process.env.GEMINI_API_KEY = '';
+process.env.GOOGLE_CIVIC_API_KEY = '';
+
 function listen(server) {
   return new Promise((resolve) => {
     server.listen(0, '127.0.0.1', () => {
@@ -12,7 +15,9 @@ function listen(server) {
 }
 
 function close(server) {
-  return new Promise((resolve) => server.close(resolve));
+  return new Promise((resolve) => {
+    server.close(resolve);
+  });
 }
 
 function percentile(values, p) {

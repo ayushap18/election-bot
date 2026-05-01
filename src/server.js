@@ -21,6 +21,7 @@ import { googleServiceFlags, publicGoogleServiceStatus } from './services/google
 import { BIGQUERY_EVENT_SCHEMA, exportMetricsToBigQuery, getCloudFunctionsSpec, getFirebaseClientConfig, googleCloudReadiness, persistGoogleAuditSnapshot } from './services/googleCloud.js';
 import { getGoogleSdkRuntimeStatus } from './services/googleSdk.js';
 import { runFinalMultiAgentAudit } from './agents/reviewAgents.js';
+import { APP_VERSION } from './version.js';
 
 loadEnvFile();
 
@@ -28,8 +29,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = resolve(__filename, '..');
 const PUBLIC_DIR = resolve(__dirname, '../public');
 const MAX_BODY_BYTES = 100 * 1024;
-const APP_VERSION = '1.2.1-google-sdk-fixed';
-
 const contentTypes = new Map([
   ['.html', 'text/html; charset=utf-8'],
   ['.css', 'text/css; charset=utf-8'],

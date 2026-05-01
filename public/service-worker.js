@@ -1,5 +1,5 @@
 // BallotGuide service worker: no dependencies, stale-while-revalidate for safe GET APIs.
-const VERSION = 'ballotguide-v1.2.0-final';
+const VERSION = 'ballotguide-v1.3.0-final';
 const STATIC_CACHE = `${VERSION}-static`;
 const API_CACHE = `${VERSION}-api`;
 const STATIC_ASSETS = [

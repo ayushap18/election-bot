@@ -2,6 +2,7 @@
 
 import { publicGoogleServiceStatus } from './googleRegistry.js';
 import { insertRowsWithBigQuerySdk, writeCloudLogEntry, writeFirestoreAuditSnapshot } from './googleSdk.js';
+import { APP_VERSION } from '../version.js';
 
 export const BIGQUERY_EVENT_SCHEMA = [
   { name: 'event_timestamp', type: 'TIMESTAMP', mode: 'REQUIRED', description: 'Server timestamp for the aggregate product event.' },
@@ -31,7 +32,7 @@ export function sanitizeAnalyticsEvent(event = {}) {
     duration_ms: Number.isFinite(Number(event.duration_ms)) ? Math.max(0, Math.round(Number(event.duration_ms))) : null,
     status_code: Number.isFinite(Number(event.status_code)) ? Math.round(Number(event.status_code)) : null,
     cache_hit: typeof event.cache_hit === 'boolean' ? event.cache_hit : null,
-    app_version: safeString(event.app_version || '1.2.1-google-sdk-fixed')
+    app_version: safeString(event.app_version || APP_VERSION)
   };
 }
 
